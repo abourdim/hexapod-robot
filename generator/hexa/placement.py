@@ -1,0 +1,64 @@
+# Board-relative placement: ref -> (x, y, rotation_deg, side)
+W, H = 84.0, 76.0
+OX, OY = 100.0, 100.0
+PLACE = {}
+def p(ref, x, y, rot=0, side='F'): PLACE[ref] = (x, y, rot, side)
+
+# --- ESP32-C3 Super Mini on female headers: USB-C at the top edge (0.5 mm overhang), antenna inward ---
+p('U4', 42, 10.76, 0)
+# 3V3 decoupling next to the Super Mini 3V3 pin (right column, pad 3)
+p('C22', 53.5, 6.95, 90); p('C23', 55.8, 6.95, 90)
+# power LED top-left
+p('D4', 19.5, 3.5, 0); p('R15', 19.5, 6.0, 0)
+# battery sense divider (near IO4 = Super Mini pad 4)
+p('R2', 58.5, 10.0, 90); p('R3', 60.5, 10.0, 90); p('C2', 62.5, 10.0, 90)
+
+# aux header + pullups
+p('J9', 81.3, 13.0, 0)
+p('R16', 73.0, 18.5, 90); p('R17', 75.0, 18.5, 90); p('R18', 77.0, 18.5, 90)
+
+# --- servo headers (pin1 = GND outer, pin2 = V+, pin3 = signal inner) ---
+for i, y in enumerate((33, 41, 49)):
+    p(f'J{3 + i}', 2.7, y, 90)            # servos 1-3 left
+    p(f'R{19 + i}', 12.0, y + 0.0, 0)
+    p(f'J{6 + i}', 81.3, y, 270)          # servos 4-6 right
+    p(f'R{22 + i}', 72.0, y + 0.0, 0)
+
+# --- Buck A (left), U1 rot 90: GND/SW/VIN on bottom edge, inductor below ---
+p('U1', 24, 40, 90)
+p('L1', 24, 48.5, 270)
+p('C6', 20.5, 42.5, 90)
+p('C5', 27.3, 41.4, 0)
+p('C3', 30.0, 44.0, 90); p('C4', 32.5, 44.0, 90)
+p('R4', 26.5, 35.5, 90); p('R5', 28.5, 35.5, 90)
+p('C7', 20.5, 56.5, 90); p('C8', 23.5, 56.5, 90)
+p('C9', 11.5, 60.0, 0)
+
+# --- Buck B (right), U2 rot 270: VIN/SW/GND on top edge, inductor above ---
+p('U2', 60, 44, 270)
+p('L2', 60, 35.5, 90)
+p('C13', 63.5, 41.5, 90)
+p('C12', 56.0, 43.2, 180)
+p('C10', 54.0, 40.0, 90); p('C11', 51.5, 40.0, 90)
+p('R6', 57.5, 48.5, 90); p('R7', 55.5, 48.5, 90)
+p('C14', 66.5, 30.0, 90); p('C15', 69.0, 30.0, 90)
+p('C16', 64.0, 58.0, 180)
+p('R8', 48.5, 47.0, 90)
+
+# --- 3.3 V buck + OR-ing, centre ---
+p('U3', 42, 32.0, 0)
+p('R25', 34.6, 31.0, 0); p('C25', 34.6, 32.8, 0); p('R26', 34.6, 34.6, 0)   # AP63200 feedback
+p('L3', 42, 38.5, 0)
+p('C18', 46.0, 31.0, 90)
+p('C17', 37.5, 32.0, 90)
+p('C19', 37.0, 38.5, 90); p('C20', 47.0, 38.5, 90)
+p('D1', 52.0, 27.5, 0); p('D2', 36.0, 44.5, 180)
+
+# --- battery input, bottom centre ---
+p('J1', 39.5, 62.3, 180)
+p('Q1', 42, 51.5, 0)
+p('C1', 27.5, 66.0, 180)
+p('R1', 36.0, 54.0, 90)
+
+# mounting holes
+p('H1', 4.0, 72.0); p('H2', 80.0, 72.0); p('H3', 4.0, 22.0); p('H4', 80.0, 58.0)

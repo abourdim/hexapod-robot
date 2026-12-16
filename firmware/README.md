@@ -1,0 +1,48 @@
+# Firmware
+
+The Arduino sketch `hexapod/hexapod.ino` runs on the ESP32-C3 Super Mini plugged into `hexapod_controller` (rev B). It drives the 6 servos straight from 6 ESP32-C3 PWM outputs, one per servo.
+
+It compiles with Arduino-ESP32 core 3.1.3 (checked with `arduino-cli`) and needs no extra libraries.
+
+## Flash
+
+Arduino IDE: install "esp32 by Espressif Systems" (3.x) in the Boards Manager, choose **ESP32C3 Dev Module**, set **USB CDC On Boot: Enabled**, plug the Super Mini's USB-C in and upload.
+
+Or from a terminal (replace the port):
+
+```bash
+arduino-cli compile --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc firmware/hexapod
+```
+
+```bash
+arduino-cli upload --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc -p /dev/ttyACM0 firmware/hexapod
+```
+
+If the upload does not start, hold BOOT on the Super Mini, tap RESET, release BOOT, and upload again.
+
+## Drive it
+
+1. Plug the battery in. The servos stay unpowered at boot.
+2. Join the Wi-Fi network **Hexapod-xxxx** (password `robot1234`, change `AP_PASSWORD` in the sketch) and open **http://192.168.4.1**.
+3. Use the arrows (forward, back, turn left, turn right) and STOP. The speed slider sets stride and cadence.
+
+The serial monitor (115200 baud) also works: `w` `s` `a` `d` walk, space stops, `c` centres all servos.
+
+The Super Mini's blue LED blinks slowly when standing, faster when walking, and very fast on low battery (servo power is then cut below 6.6 V).
+
+## First-time calibration (do this before fitting the horns)
+
+All joint angles are measured about each servo's own shaft, counter-clockwise looking at the horn, with 0 = the pose the horns are fitted in. So one setting covers every servo's direction, and each servo has its own trim.
+
+1. Press **Centre all** with no horns fitted. Every servo goes to 1500 µs plus its trim.
+2. Fit the horns in the neutral pose given in `mechanical/BUILD.md`: corner legs 40° from straight out, middle feet level with the corner feet.
+3. Pick a servo and press **Test**. A corner leg should swing forward and a middle leg should push its foot down. If it goes the other way, press **Flip direction** once: it applies to all servos.
+4. Move the **Trim** slider until each leg sits exactly in the neutral pose, then press **Save trims**. Trims and the direction are kept on the Super Mini across power cycles.
+
+## Pins
+
+See the pin map in `mechanical/BUILD.md`, or the constants at the top of the sketch.
+
+## Not tested on hardware
+
+The code compiles and follows the CAD geometry and the gaits shown in `robot_3d/`, but it has not run on a real robot yet. Expect to tune `CORNER_AMP`, `MID_AMP` and `GAIT_PERIOD_S` once it walks.

@@ -1,0 +1,329 @@
+{
+ "hex": {
+  "parts": [
+   {
+    "name": "plate_bottom",
+    "file": "hex/plate_bottom.stl",
+    "group": "frame",
+    "joint": null
+   },
+   {
+    "name": "plate_top",
+    "file": "hex/plate_top.stl",
+    "group": "frame",
+    "joint": null
+   },
+   {
+    "name": "battery",
+    "file": "hex/battery.stl",
+    "group": "battery",
+    "joint": null
+   },
+   {
+    "name": "FL_servo",
+    "file": "hex/FL_servo.stl",
+    "group": "servo",
+    "joint": null
+   },
+   {
+    "name": "FL_horn",
+    "file": "hex/FL_horn.stl",
+    "group": "horn",
+    "joint": "FL"
+   },
+   {
+    "name": "FL_leg",
+    "file": "hex/FL_leg.stl",
+    "group": "leg",
+    "joint": "FL"
+   },
+   {
+    "name": "RL_servo",
+    "file": "hex/RL_servo.stl",
+    "group": "servo",
+    "joint": null
+   },
+   {
+    "name": "RL_horn",
+    "file": "hex/RL_horn.stl",
+    "group": "horn",
+    "joint": "RL"
+   },
+   {
+    "name": "RL_leg",
+    "file": "hex/RL_leg.stl",
+    "group": "leg",
+    "joint": "RL"
+   },
+   {
+    "name": "FR_servo",
+    "file": "hex/FR_servo.stl",
+    "group": "servo",
+    "joint": null
+   },
+   {
+    "name": "FR_horn",
+    "file": "hex/FR_horn.stl",
+    "group": "horn",
+    "joint": "FR"
+   },
+   {
+    "name": "FR_leg",
+    "file": "hex/FR_leg.stl",
+    "group": "leg",
+    "joint": "FR"
+   },
+   {
+    "name": "RR_servo",
+    "file": "hex/RR_servo.stl",
+    "group": "servo",
+    "joint": null
+   },
+   {
+    "name": "RR_horn",
+    "file": "hex/RR_horn.stl",
+    "group": "horn",
+    "joint": "RR"
+   },
+   {
+    "name": "RR_leg",
+    "file": "hex/RR_leg.stl",
+    "group": "leg",
+    "joint": "RR"
+   },
+   {
+    "name": "ML_bracket",
+    "file": "hex/ML_bracket.stl",
+    "group": "frame",
+    "joint": null
+   },
+   {
+    "name": "ML_servo",
+    "file": "hex/ML_servo.stl",
+    "group": "servo",
+    "joint": null
+   },
+   {
+    "name": "ML_horn",
+    "file": "hex/ML_horn.stl",
+    "group": "horn",
+    "joint": "ML"
+   },
+   {
+    "name": "ML_leg",
+    "file": "hex/ML_leg.stl",
+    "group": "leg",
+    "joint": "ML"
+   },
+   {
+    "name": "MR_bracket",
+    "file": "hex/MR_bracket.stl",
+    "group": "frame",
+    "joint": null
+   },
+   {
+    "name": "MR_servo",
+    "file": "hex/MR_servo.stl",
+    "group": "servo",
+    "joint": null
+   },
+   {
+    "name": "MR_horn",
+    "file": "hex/MR_horn.stl",
+    "group": "horn",
+    "joint": "MR"
+   },
+   {
+    "name": "MR_leg",
+    "file": "hex/MR_leg.stl",
+    "group": "leg",
+    "joint": "MR"
+   }
+  ],
+  "joints": [
+   {
+    "id": "FL",
+    "parent": null,
+    "pivot": [
+     65.0,
+     38.0,
+     0.0
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   {
+    "id": "RL",
+    "parent": null,
+    "pivot": [
+     -65.0,
+     38.0,
+     0.0
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   {
+    "id": "FR",
+    "parent": null,
+    "pivot": [
+     65.0,
+     -38.0,
+     0.0
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   {
+    "id": "RR",
+    "parent": null,
+    "pivot": [
+     -65.0,
+     -38.0,
+     0.0
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   {
+    "id": "ML",
+    "parent": null,
+    "pivot": [
+     -15.7,
+     50.0,
+     -12.5
+    ],
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "MR",
+    "parent": null,
+    "pivot": [
+     15.7,
+     -50.0,
+     -12.5
+    ],
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "board": {
+   "w": 84.0,
+   "h": 76.0,
+   "tex": "hex_board.jpg",
+   "z": 36.0,
+   "holes": [
+    [
+     -34.0,
+     38.0
+    ],
+    [
+     -34.0,
+     -38.0
+    ],
+    [
+     16.0,
+     38.0
+    ],
+    [
+     -20.0,
+     -38.0
+    ]
+   ],
+   "supermini": [
+    27.240000000000002,
+    0.0
+   ]
+  },
+  "standoffs": [
+   [
+    45,
+    20
+   ],
+   [
+    45,
+    -20
+   ],
+   [
+    -45,
+    20
+   ],
+   [
+    -45,
+    -20
+   ],
+   [
+    76,
+    0
+   ],
+   [
+    -76,
+    0
+   ]
+  ],
+  "footZ": -55.0,
+  "cornerFwd": {
+   "FL": 1,
+   "RL": 1,
+   "FR": -1,
+   "RR": -1
+  },
+  "midDown": {
+   "ML": -1,
+   "MR": -1
+  },
+  "midFoot": {
+   "ML": [
+    0.0,
+    95.0,
+    -55.0
+   ],
+   "MR": [
+    0.0,
+    -95.0,
+    -55.0
+   ]
+  },
+  "cornerFoot": {
+   "FL": [
+    102.28168136181928,
+    82.43057770090073,
+    -55.0
+   ],
+   "RL": [
+    -102.28168136181928,
+    82.43057770090073,
+    -55.0
+   ],
+   "FR": [
+    102.28168136181928,
+    -82.43057770090073,
+    -55.0
+   ],
+   "RR": [
+    -102.28168136181928,
+    -82.43057770090073,
+    -55.0
+   ]
+  }
+ }
+}

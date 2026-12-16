@@ -1,0 +1,78 @@
+{
+ "hex_parts": [
+  {
+   "part": "plate_bottom",
+   "qty": 1,
+   "size": "164 x 96 x 3",
+   "grams": 23.1
+  },
+  {
+   "part": "plate_top",
+   "qty": 1,
+   "size": "164 x 96 x 3",
+   "grams": 24.9
+  },
+  {
+   "part": "mid_bracket",
+   "qty": 2,
+   "size": "38 x 22 x 24",
+   "grams": 2.1
+  },
+  {
+   "part": "corner_leg",
+   "qty": 4,
+   "size": "68 x 43 x 12",
+   "grams": 4.0
+  },
+  {
+   "part": "mid_leg",
+   "qty": 2,
+   "size": "56 x 49 x 5",
+   "grams": 2.1
+  },
+  {
+   "part": "plate_bottom_3mm.dxf",
+   "entities": {
+    "LINE": 32,
+    "CIRCLE": 22,
+    "ARC": 16
+   }
+  },
+  {
+   "part": "plate_top_3mm.dxf",
+   "entities": {
+    "LINE": 14,
+    "CIRCLE": 10,
+    "ARC": 14
+   }
+  }
+ ],
+ "hex_board_step": true,
+ "hex_clash": "none",
+ "hex_mid_foot_z": {
+  "-30": -71.8,
+  "-20": -67.8,
+  "-10": -62.2,
+  "0": -55.0,
+  "10": -46.5,
+  "20": -37.0,
+  "30": -26.8
+ },
+ "hex_corner_foot": {
+  "-25": [
+   80.0,
+   94.0,
+   -55.0
+  ],
+  "0": [
+   102.3,
+   82.4,
+   -55.0
+  ],
+  "25": [
+   117.6,
+   62.5,
+   -55.0
+  ]
+ }
+}
