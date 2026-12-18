@@ -52,7 +52,7 @@ def text(s, x, y, size, ang=0.0, back=False): texts.append(dict(s=s, x=x, y=y, a
 bx, by, _ = H.BATTERY
 rect(-bx / 2, -by / 2, bx / 2, by / 2)
 text('HEXAPOD  BOTTOM PLATE', 0, 4, 2.0)
-text('battery 2S LiPo  %d x %d' % (bx, by), 0, -4, 1.4)
+text('battery 18650  %d x %d' % (bx, by), 0, -4, 1.4)
 xs = [H.board_xy(*c)[0] for c in ((0, 0), (H.BOARD['w'], H.BOARD['h']))]
 ys = [H.board_xy(*c)[1] for c in ((0, 0), (H.BOARD['w'], H.BOARD['h']))]
 rect(min(xs), min(ys) + DY, max(xs), max(ys) + DY)

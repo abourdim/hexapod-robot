@@ -26,7 +26,7 @@ class Hex:
                  step='hexapod_controller/fab/hexapod_controller.step',
                  tex='hex_board.jpg',
                  supermini=(42.0, 10.76))
-    BATTERY = (77.0, 41.0, 19.5)         # two 18650 cells in a 2-cell series holder, placeholder block
+    BATTERY = (77.0, 21.0, 19.5)         # one 18650 cell in a single-cell holder, placeholder block
     CORNERS = [('FL', 1, 1), ('RL', -1, 1), ('FR', 1, -1), ('RR', -1, -1)]
     MIDS = [('ML', 1), ('MR', -1)]
     STANDOFFS = [(45, 20), (45, -20), (-45, 20), (-45, -20), (76, 0), (-76, 0)]

@@ -21,19 +21,21 @@ const float US_PER_DEG = 2000.0f / 180.0f;   // SG90: about 500-2500 us over 180
 const float GAIT_PERIOD_S = 2.0f;            // one full step cycle
 const float CORNER_AMP = 22.0f;              // corner swing, +/- degrees
 const float MID_AMP = 20.0f;                 // middle leg rock, +/- degrees
-const float VBAT_STOP = 6.6f;                // 2S: cut servo power below this (3.3 V/cell)
-const float VBAT_WARN = 7.0f;
+const float VBAT_STOP = 3.4f;                // one 18650: cut servo power below this (the DW01A cuts at 2.5 V)
+const float VBAT_WARN = 3.6f;
 const uint32_t LOW_SLEEP_MS = 30000;        // after the cutoff, show the warning this long, then deep sleep
 
 // ---------------- board pins (hexapod_controller rev B) ----------------
 enum { FL, ML, RL, FR, MR, RR, NSERVO };
 const char *NAMES[NSERVO] = {"S1 front-left", "S2 middle-left", "S3 rear-left",
                              "S4 front-right", "S5 middle-right", "S6 rear-right"};
-const int SERVO_PIN[NSERVO] = {5, 6, 7, 0, 1, 3};   // S1..S6
-const int PIN_SERVO_EN = 10;                        // high = both servo buck converters on
-const int PIN_VBAT = 4;                             // VBAT x 33/133
+const int SERVO_PIN[NSERVO] = {5, 6, 7, 0, 1, 21};  // S1..S6
+const int PIN_SERVO_EN = 10;                        // high = servo rail switch (Q3) on
+const int PIN_VBAT = 4;                             // VBAT / 2
+const int PIN_BOOST_SENSE = 3;                      // IP5306 5 V output x 68/168 (about 2.1 V when the boost runs)
+const int PIN_IP_KEY = 20;                          // high 150 ms: Q5 pulls the IP5306 KEY low = short press
 const int PIN_LED = 8;                              // Super Mini blue LED, active low
-const float VBAT_RATIO = 133.0f / 33.0f;
+const float VBAT_RATIO = 2.0f;
 
 // Geometry signs from the CAD (mechanical/src/robots.py, robot_3d/cad/robots.json):
 // a positive angle x CORNER_FWD moves that corner foot forward; x MID_DOWN pushes that middle foot down.
@@ -58,9 +60,33 @@ void writeServo(int i, float deg) {
   ledcWrite(SERVO_PIN[i], (uint32_t)(us * 16384.0f / 20000.0f));   // 50 Hz, 14-bit
 }
 
+// The IP5306 turns its 5 V boost off after 32 s below about 45 mA (servos off, or idle). A short KEY
+// press turns it back on. Two presses within 1 s would turn it off, so presses are at least 2 s apart
+// and only made when the 5 V output is measured off.
+float readBoost() {
+  uint32_t mv = 0;
+  for (int i = 0; i < 4; i++) mv += analogReadMilliVolts(PIN_BOOST_SENSE);
+  return mv / 4.0f / 1000.0f * 168.0f / 68.0f;
+}
+
+bool boostOn() { return readBoost() > 4.0f; }
+
+bool wakeBoost() {
+  static uint32_t lastPress = 0;
+  if (boostOn()) return true;
+  if (lastPress && millis() - lastPress < 2000) return false;
+  lastPress = millis();
+  digitalWrite(PIN_IP_KEY, HIGH);   // Q5 on: KEY low
+  delay(150);
+  digitalWrite(PIN_IP_KEY, LOW);    // released: the IP5306 pulls KEY up itself
+  for (int i = 0; i < 20; i++) { delay(25); if (boostOn()) return true; }
+  return false;
+}
+
 void servoPower(bool on) {
-  powered = on;
-  digitalWrite(PIN_SERVO_EN, on ? HIGH : LOW);
+  if (on && !wakeBoost()) Serial.println("5 V boost did not start (IP5306): servos stay off.");
+  powered = on && boostOn();
+  digitalWrite(PIN_SERVO_EN, powered ? HIGH : LOW);
 }
 
 float readBattery() {
@@ -179,10 +205,12 @@ void serialControl() {
 
 void setup() {
   pinMode(PIN_SERVO_EN, OUTPUT);
+  pinMode(PIN_IP_KEY, OUTPUT); digitalWrite(PIN_IP_KEY, LOW);
   servoPower(false);                       // servos stay unpowered until asked
   pinMode(PIN_LED, OUTPUT); digitalWrite(PIN_LED, HIGH);
   Serial.begin(115200);
   analogSetPinAttenuation(PIN_VBAT, ADC_11db);
+  analogSetPinAttenuation(PIN_BOOST_SENSE, ADC_11db);
   prefs.begin("hexapod", false);
   for (int i = 0; i < NSERVO; i++) trim[i] = 0;
   prefs.getBytes("trim", trim, sizeof trim);
@@ -208,14 +236,16 @@ void loop() {
   if (now - lastBatt > 500) {
     lastBatt = now;
     vbat = 0.8f * vbat + 0.2f * readBattery();
-    if (vbat > 3.0f && vbat < VBAT_STOP && !lowBatt) {   // >3 V: ignore USB-only power (no battery)
+    if (vbat > 2.5f && vbat < VBAT_STOP && !lowBatt) {   // >2.5 V: ignore a missing cell
       lowBatt = true; walking = false; servoPower(false); lowSince = now;
-      Serial.println("Battery low: servos off. Charge the 2S pack.");
+      Serial.println("Battery low: servos off. Plug in USB-C to charge.");
     }
-    // The pack has no protection circuit: staying awake (~45 mA from the pack) would run it below a safe voltage in
-    // hours. Deep sleep instead; SERVO_EN's pull-down keeps the servo converters off. Unplug or reset to wake.
+    // servos on but the IP5306 dropped its boost (light load while standing still): press KEY again
+    if (powered && !lowBatt && !boostOn() && !wakeBoost()) Serial.println("5 V boost off, retrying");
+    // Staying awake (~45 mA) would run the cell down to the DW01A's 2.5 V cutoff, which is hard on it. Deep sleep
+    // instead; SERVO_EN's pull-down keeps the servo rail off. Charge over USB-C, then press RESET to wake.
     if (lowBatt && now - lowSince > LOW_SLEEP_MS) {
-      Serial.println("Battery low: sleeping. Charge the pack, then reconnect it.");
+      Serial.println("Battery low: sleeping. Charge over USB-C, then press RESET.");
       Serial.flush();
       WiFi.mode(WIFI_OFF);
       digitalWrite(PIN_LED, HIGH);                        // LED off

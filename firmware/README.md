@@ -22,13 +22,13 @@ If the upload does not start, hold BOOT on the Super Mini, tap RESET, release BO
 
 ## Drive it
 
-1. Plug the battery in and slide SW1 to ON. The servos stay unpowered at boot.
+1. Plug the battery in and slide SW1 to ON. The servos stay unpowered at boot. When they are needed, the firmware checks the IP5306's 5 V output and, if it is off, presses the IP5306's KEY to start it.
 2. Join the Wi-Fi network **Hexapod-xxxx** (password `robot1234`, change `AP_PASSWORD` in the sketch) and open **http://192.168.4.1**.
 3. Use the arrows (forward, back, turn left, turn right) and STOP. The speed slider sets stride and cadence.
 
 The serial monitor (115200 baud) also works: `w` `s` `a` `d` walk, space stops, `c` centres all servos.
 
-The Super Mini's blue LED blinks slowly when standing, faster when walking, and very fast on low battery: servo power is then cut below 6.6 V, and 30 s later the board goes into deep sleep so it doesn't run the pack flat. Switch SW1 to OFF, charge the cells, then switch back ON (or press RESET) to wake it.
+The Super Mini's blue LED blinks slowly when standing, faster when walking, and very fast on low battery: servo power is then cut below 3.4 V, and 30 s later the board goes into deep sleep so it doesn't run the cell down to the protection cutoff. Charge it over the board's USB-C, then press RESET (or switch SW1 OFF and ON) to wake it.
 
 ## First-time calibration (do this before fitting the horns)
 

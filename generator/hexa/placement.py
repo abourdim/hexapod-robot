@@ -8,14 +8,19 @@ def p(ref, x, y, rot=0, side='F'): PLACE[ref] = (x, y, rot, side)
 p('U4', 42, 10.76, 0)
 # 3V3 decoupling next to the Super Mini 3V3 pin (right column, pad 3)
 p('C22', 53.5, 6.95, 90); p('C23', 55.8, 6.95, 90)
-# power LED, right of the Super Mini (the battery input takes the top-left corner)
-p('D4', 66.5, 3.5, 0); p('R15', 66.5, 6.0, 0)
-# battery sense divider (near IO4 = Super Mini pad 4)
-p('R2', 58.5, 10.0, 90); p('R3', 60.5, 10.0, 90); p('C2', 62.5, 10.0, 90)
+# top-right: USB-C (charging only) and its CC resistors; power LED right of it
+p('J2', 64, 4.04, 180)
+p('R4', 59.5, 12.0, 90); p('R5', 68.5, 12.0, 90)
+p('D5', 74.5, 3.5, 0); p('R15', 74.5, 6.0, 0)
+# battery sense (VBAT / 2, IO4) and boost sense (VBOOST x 68/168, IO3) dividers right of the Super Mini
+p('R2', 54.0, 16.5, 90); p('R3', 56.0, 16.5, 90); p('C2', 58.0, 16.5, 90)
+p('R9', 60.0, 16.5, 90); p('R10', 62.0, 16.5, 90)
+# 3.3 V LDO from the battery, with its enable pull-up (SW1 pulls LDO_EN low = OFF)
+p('U3', 60.0, 22.5, 180); p('C15', 63.0, 22.5, 270); p('C16', 56.5, 22.5, 90); p('R16', 61.2, 19.6, 180)
 
-# aux header + pullups
+# aux I2C header + pull-ups
 p('J9', 81.3, 13.0, 0)
-p('R16', 73.0, 18.5, 90); p('R17', 75.0, 18.5, 90); p('R18', 77.0, 18.5, 90)
+p('R17', 75.0, 18.5, 90); p('R18', 77.0, 18.5, 90)
 
 # --- servo headers (pin1 = GND outer, pin2 = V+, pin3 = signal inner) ---
 for i, y in enumerate((33, 41, 49)):
@@ -24,49 +29,41 @@ for i, y in enumerate((33, 41, 49)):
     p(f'J{6 + i}', 81.3, y, 270)          # servos 4-6 right
     p(f'R{22 + i}', 72.0, y + 0.0, 0)
 
-# --- Buck A (left), U1 rot 90: GND/SW/VIN on bottom edge, inductor below ---
-# Input caps C3/C4 right beside VIN (pin 3) with GND vias between them; the return to GND (pin 1) runs through the
-# bottom-layer plane and the two vias next to pin 1. C6 (boot cap) left of pin 1, joined by locked tracks (zones_def).
-p('U1', 24, 40, 90)
-p('L1', 24, 49.8, 270)
-p('C6', 20.5, 42.5, 270)
-p('C5', 27.0, 38.95, 90)
-p('C3', 27.0, 42.9, 270); p('C4', 29.5, 42.9, 270)
-p('R4', 26.5, 35.5, 90); p('R5', 28.5, 35.5, 90)
-p('C7', 20.5, 57.3, 270); p('C8', 23.5, 57.3, 270)
-p('C9', 11.5, 60.0, 0)
+# --- IP5306 in the middle: the quadruped's layout moved by (+17, -4.5) mm ---
+# rot 180: VOUT/SW/BAT/KEY face left, VIN and the LED pins face right. L1 left of it (pad 2 = SW beside the SW pin,
+# pad 1 = VBAT with C5/C6 and the VBAT trunk via further left); VBOOST caps C8-C10 in a row under it, then Q3 (servo
+# switch) dropping its drain into the servo rail bar below.
+p('U1', 42.0, 42.0, 180)
+p('L1', 34.0, 42.0, 0)
+p('C6', 28.5, 42.0, 270); p('C5', 29.0, 46.4, 270)
+p('R7', 29.4, 35.5, 0); p('C7', 32.6, 35.5, 0)               # BAT RC snubber
+p('C8', 39.4, 48.1, 270); p('C9', 41.9, 48.1, 270); p('C10', 44.4, 48.1, 270)
+p('Q3', 35.6, 48.1, 180)
+# KEY switch Q5 right above the KEY pin (drain at its left, straight down to pin 5), gate pull-down R8 right of it
+p('Q5', 41.6, 37.1, 180); p('R8', 44.8, 37.1, 90)
+# VIN: input cap and RC snubber right of the VIN pin
+p('C3', 47.6, 44.7, 0); p('R6', 50.4, 43.3, 270); p('C4', 50.4, 46.5, 270)
+# servo rail switch drive: R14 (gate pull-up to VBOOST), Q4 (driven by SERVO_EN), R12 (SERVO_EN pull-down)
+p('R14', 47.6, 49.1, 90); p('Q4', 51.0, 50.1, 0); p('R12', 54.0, 50.1, 90)
+# servo rail ceramics, their VSERVO pads on the rail bar; bulk C14 below the bar, + pad up into it
+p('C12', 57.5, 50.4, 90); p('C13', 60.0, 50.4, 90)
+p('C14', 66.0, 61.0, 270)
+# four charge LEDs (25 / 50 / 75 / 100 %) along the bottom edge
+p('D1', 30.0, 72.5, 0); p('D2', 33.0, 72.5, 0); p('D3', 36.0, 72.5, 0); p('D4', 39.0, 72.5, 0)
 
-# --- Buck B (right), U2 rot 270: VIN/SW/GND on top edge, inductor above (buck A mirrored) ---
-p('U2', 60, 44, 270)
-p('L2', 60, 34.2, 90)
-p('C13', 63.5, 41.5, 90)
-p('C12', 57.0, 45.05, 270)
-p('C10', 57.0, 41.1, 90); p('C11', 54.5, 41.1, 90)
-p('R6', 57.5, 48.5, 90); p('R7', 55.5, 48.5, 90)
-p('C14', 66.5, 30.0, 90); p('C15', 69.0, 30.0, 90)
-p('C16', 64.0, 58.0, 180)
-p('R8', 52.5, 50.5, 90)
-
-# --- 3.3 V buck + OR-ing, centre ---
-p('U3', 42, 32.0, 0)
-p('R25', 34.6, 31.0, 0); p('C25', 34.6, 32.8, 0); p('R26', 34.6, 34.6, 0)   # AP63200 feedback
-p('L3', 42, 38.5, 0)
-p('C18', 46.0, 31.0, 90)
-p('C17', 37.5, 32.0, 90)
-p('C19', 37.0, 38.5, 90); p('C20', 47.0, 38.5, 90)
-p('D1', 52.0, 27.5, 0); p('D2', 36.0, 44.5, 180)
-
-# --- battery input, top edge left of the Super Mini (all plugs and the switch on the USB-C edge) ---
-# on/off switch (actuator over the edge), screw terminal and JST PH (openings out, pin 1 = + on the right);
-# Q1 (reverse protection, rot 90: drains up to the battery input, sources down) and below it Q3 (switch, rot 270:
-# sources up, drains down to the VBAT copper), sources joined between them
+# --- battery input on the top edge, left of the Super Mini (as on the quadruped): on/off switch (actuator over the
+# edge), screw terminal and JST PH (openings out, pin 1 = +); DW01A protection below them, and the reverse-protection
+# FET Q1 under the JST (drains up to the battery input, sources down to the VBAT trunk via) ---
 p('SW1', 8.5, 2.25, 180)
 p('J12', 17.8, 3.65, 180)
 p('J1', 24.6, 6.8, 180)
+p('Q2', 14.6, 11.3, 180)
+p('U2', 14.0, 15.6, 0)
+p('C11', 17.5, 15.4, 90); p('R11', 19.3, 15.4, 90); p('R13', 11.0, 18.5, 0)
 p('Q1', 24.6, 12.9, 90)
-p('Q3', 24.6, 20.5, 270)
-p('R1', 29.0, 16.0, 90)
-p('C1', 27.5, 66.0, 180)
+p('R1', 26.6, 18.3, 90)
+# battery bulk cap beside the VBAT trunk, + pad (right) tapped onto it
+p('C1', 17.5, 26.5, 180)
 
 # mounting holes
 p('H1', 4.0, 72.0); p('H2', 80.0, 72.0); p('H3', 4.0, 22.0); p('H4', 80.0, 58.0)

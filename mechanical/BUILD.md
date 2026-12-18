@@ -1,6 +1,6 @@
 # Hexapod: mechanical build guide
 
-A six-legged frame for 6 SG90 micro servos (4 corner swing legs + 2 middle lift legs), carrying the `hexapod_controller` board (ESP32-C3 Super Mini, 2 × buck) and two 18650 cells.
+A six-legged frame for 6 SG90 micro servos (4 corner swing legs + 2 middle lift legs), carrying the `hexapod_controller` board (ESP32-C3 Super Mini, IP5306 charger and 5 V boost) and one 18650 cell.
 
 Every part can be 3D printed. The two body plates can instead be laser-cut from 3 mm acrylic or plywood, or ordered as PCBs ([hexapod_plates_pcb/](../hexapod_plates_pcb/README.md)), and the legs can be PCBs too ([hexapod_legs_pcb/](../hexapod_legs_pcb/README.md)).
 
@@ -25,9 +25,9 @@ The board takes a plug-in ESP32-C3 Super Mini (22.5 × 18 mm, USB-C) instead of 
 - **Orientation:** plug it in with its parts facing up and its USB-C at the board edge. Before the first power-up, check that the pin printed **5V** on the underside of your Super Mini lands on the **5V** label printed on the board. The board labels match the print on the Super Mini's underside. Some pinout drawings online are mirrored, so trust the print on your own board: plugged in reversed, the 3.3 V and 5 V supplies land on GPIO pins.
 - **Height:** the Super Mini stands about 13 mm above the board, and its USB-C plug needs the board edge clear.
 - **Programming:** always through the Super Mini's own USB-C. Its blue LED (GPIO8), BOOT (GPIO9) and RESET buttons replace the ones on the old board.
-- **Power:** the board's 3.3 V buck feeds the Super Mini's 3V3 pin. Its 5V pin (USB) is fed back through a diode, so the logic runs from USB alone, without a battery. The servos only run from the battery.
-- **Top edge:** the switch and battery plugs share the Super Mini's USB-C edge. From left to right: SW1 on/off switch, J12 battery terminal, J1 battery JST, Super Mini USB-C.
-- **On/off switch (SW1):** ON connects the battery to the whole board through Q3; OFF disconnects it completely. Before first use, check with a meter which slider position connects the middle pin to the right-hand pin (that is ON); the silkscreen assumes the right-hand position.
+- **Power:** the board's 3.3 V regulator feeds the Super Mini's 3V3 pin, and its 5V pin is not connected. The board's own 6-pin USB-C (J2) is for charging only; programming goes through the Super Mini.
+- **Top edge:** all the plugs and the switch are on the same edge as the Super Mini's USB-C. From left to right: SW1 on/off switch, J12 battery terminal, J1 battery JST, Super Mini USB-C, J2 charging USB-C.
+- **On/off switch (SW1):** ON turns on the 3.3 V regulator, and the firmware then switches the servo rail. OFF turns off the logic and the servo rail; the IP5306 stays on the cell, so USB-C still charges it with the robot off. The four green LEDs along the bottom edge show the charge level. Before first use, check with a meter which slider position connects the middle pin to the right-hand pin (that is ON); the silkscreen assumes the right-hand position.
 
 Firmware with Wi-Fi control and a calibration page is in [firmware/](../firmware/README.md). Board ordering and the full shopping list are in [ORDERING.md](../ORDERING.md).
 
@@ -37,17 +37,17 @@ Firmware with Wi-Fi control and a calibration page is in [firmware/](../firmware
 |---|---|
 | 0 | S4 PWM |
 | 1 | S5 PWM |
-| 2 | AUX header (10 k pull-up) |
-| 3 | S6 PWM |
-| 4 | battery sense (VBAT × 33/133) |
+| 2 | I2C SDA (AUX, 4.7 k pull-up) |
+| 3 | IP5306 5 V sense (VBOOST × 68/168) |
+| 4 | battery sense (VBAT / 2) |
 | 5 | S1 PWM |
 | 6 | S2 PWM |
 | 7 | S3 PWM |
 | 8 | Super Mini LED |
-| 9 | BOOT button |
+| 9 | BOOT button, I2C SCL (AUX, 4.7 k pull-up) |
 | 10 | servo power enable |
-| 20 | I2C SDA (AUX) |
-| 21 | I2C SCL (AUX) |
+| 20 | IP5306 KEY (high = press, through Q5) |
+| 21 | S6 PWM |
 
 ## 1. Print and measure the fit test first
 
@@ -97,7 +97,7 @@ Gait cycle:
 - ESP32-C3 Super Mini and 2 × 1 × 8 female headers (8.5 mm).
 - Servo screws.
 - A 10 mm Velcro strap.
-- Two 18650 cells in a 2-cell series holder, max 77 × 41 × 19.5 mm (see [ORDERING.md](../ORDERING.md)).
+- One 18650 cell in a single-cell holder, max 77 × 21 × 19.5 mm (see [ORDERING.md](../ORDERING.md)).
 
 **Assembly**
 1. Push each corner servo up through its bottom-plate cut-out from below. The body goes inside the plate gap, the tabs sit against the underside, and the shaft points down. Screw it in.
@@ -135,4 +135,4 @@ Gait cycle:
   - actual walking.
 
   Torque is only estimated. Expect about 0.7 kg·cm at the middle leg, against about 1.8 kg·cm for an SG90. The rough all-up mass is 210–230 g.
-- **Power:** the board feeds the servos 5.47 V, inside the SG90's 4.8–6 V range, and holds it down to about 6.7 V of battery. To run them cooler, change the 62 kΩ top feedback resistor of each buck converter (R4, R6) to 56 kΩ, which gives about 5.0 V.
+- **Power:** the IP5306's 5 V boost feeds all six servos (about 5.1 V, up to 2.1 A in total), inside the SG90's 4.8–6 V range.
