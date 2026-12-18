@@ -1,6 +1,6 @@
 # Hexapod robot
 
-A small six-legged walking robot with only 6 SG90 servos: the four corner legs swing fore and aft, and the two middle legs rock the body to lift one side at a time. It runs on a 2S LiPo, with an ESP32-C3 Super Mini driving the servos directly. You control it over Wi-Fi from a phone.
+A small six-legged walking robot with only 6 SG90 servos: the four corner legs swing fore and aft, and the two middle legs rock the body to lift one side at a time. It runs on two 18650 cells in series, with an ESP32-C3 Super Mini driving the servos directly. You control it over Wi-Fi from a phone.
 
 ![assembly](mechanical/hexapod/tinkercad/preview.png)
 

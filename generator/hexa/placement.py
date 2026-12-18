@@ -8,8 +8,8 @@ def p(ref, x, y, rot=0, side='F'): PLACE[ref] = (x, y, rot, side)
 p('U4', 42, 10.76, 0)
 # 3V3 decoupling next to the Super Mini 3V3 pin (right column, pad 3)
 p('C22', 53.5, 6.95, 90); p('C23', 55.8, 6.95, 90)
-# power LED top-left
-p('D4', 19.5, 3.5, 0); p('R15', 19.5, 6.0, 0)
+# power LED, right of the Super Mini (the battery input takes the top-left corner)
+p('D4', 66.5, 3.5, 0); p('R15', 66.5, 6.0, 0)
 # battery sense divider (near IO4 = Super Mini pad 4)
 p('R2', 58.5, 10.0, 90); p('R3', 60.5, 10.0, 90); p('C2', 62.5, 10.0, 90)
 
@@ -45,7 +45,7 @@ p('C10', 57.0, 41.1, 90); p('C11', 54.5, 41.1, 90)
 p('R6', 57.5, 48.5, 90); p('R7', 55.5, 48.5, 90)
 p('C14', 66.5, 30.0, 90); p('C15', 69.0, 30.0, 90)
 p('C16', 64.0, 58.0, 180)
-p('R8', 48.5, 50.5, 90)
+p('R8', 52.5, 50.5, 90)
 
 # --- 3.3 V buck + OR-ing, centre ---
 p('U3', 42, 32.0, 0)
@@ -56,11 +56,17 @@ p('C17', 37.5, 32.0, 90)
 p('C19', 37.0, 38.5, 90); p('C20', 47.0, 38.5, 90)
 p('D1', 52.0, 27.5, 0); p('D2', 36.0, 44.5, 180)
 
-# --- battery input, bottom centre ---
-p('J1', 39.5, 62.3, 180)
-p('Q1', 42, 51.5, 0)
+# --- battery input, top edge left of the Super Mini (all plugs and the switch on the USB-C edge) ---
+# on/off switch (actuator over the edge), screw terminal and JST PH (openings out, pin 1 = + on the right);
+# Q1 (reverse protection, rot 90: drains up to the battery input, sources down) and below it Q3 (switch, rot 270:
+# sources up, drains down to the VBAT copper), sources joined between them
+p('SW1', 8.5, 2.25, 180)
+p('J12', 17.8, 3.65, 180)
+p('J1', 24.6, 6.8, 180)
+p('Q1', 24.6, 12.9, 90)
+p('Q3', 24.6, 20.5, 270)
+p('R1', 29.0, 16.0, 90)
 p('C1', 27.5, 66.0, 180)
-p('R1', 36.0, 54.0, 90)
 
 # mounting holes
 p('H1', 4.0, 72.0); p('H2', 80.0, 72.0); p('H3', 4.0, 22.0); p('H4', 80.0, 58.0)

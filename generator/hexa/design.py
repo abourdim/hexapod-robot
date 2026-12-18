@@ -16,12 +16,22 @@ def C(ref, val, a, b, pos, fp=C0603, **e): P(ref, 'Device:C', val, fp, pos, {'1'
 def CP(ref, val, a, b, pos, **e): P(ref, 'Device:C_Polarized', val, CPE, pos, {'1': a, '2': b}, **e)
 
 G = 'GND'
-# ---------------- Battery input, reverse protection, sense ----------------
-P('J1', 'Connector_Generic:Conn_01x02', 'XT30 2S LiPo', 'Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal',
-  (30.48, 50.8), {'1': G, '2': 'VBAT_IN'})
-P('Q1', 'Transistor_FET:FDS9435A', 'AO4407A', 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', (60.96, 50.8),
-  {'4': 'Q1_G', **{k: 'VBAT_IN' for k in '5678'}, **{k: 'VBAT' for k in '123'}})
-R('R1', '10k', 'Q1_G', G, (45.72, 63.5))
+# ---------------- Battery input (2x 18650 in series), reverse protection, on/off switch, sense ----------------
+# Same inputs as the pwr_18650_ip5306 board: a JST PH 2.0 lead (J1) or a 2.54 mm screw terminal (J12), pin 1 = +.
+# Use one at a time. JST PH is rated 2 A, the terminal 6 A: use the terminal when the servos work hard.
+BATJ = {'1': 'VBAT_IN', '2': G}
+P('J1', 'Connector_Generic:Conn_01x02', 'JST PH BAT', 'Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal',
+  (30.48, 45.72), BATJ)
+P('J12', 'Connector_Generic:Conn_01x02', 'PHOENIX BAT', 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal',
+  (30.48, 60.96), BATJ)
+# Two P-FETs back to back, sources joined: Q1 blocks a reversed battery, Q3 switches. SW1 (SK12D07VG4, 0.5 A) only
+# pulls the joined gates to GND (ON, COM-1); R1 holds them at the sources (OFF). Gate drive is -6..-8.4 V.
+P('Q1', 'Transistor_FET:FDS9435A', 'AO4407A', 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', (50.8, 40.64),
+  {'4': 'PWR_G', **{k: 'VBAT_IN' for k in '5678'}, **{k: 'VBAT_S' for k in '123'}})
+P('Q3', 'Transistor_FET:FDS9435A', 'AO4407A', 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', (73.66, 40.64),
+  {'4': 'PWR_G', **{k: 'VBAT_S' for k in '123'}, **{k: 'VBAT' for k in '5678'}})
+R('R1', '100k', 'VBAT_S', 'PWR_G', (60.96, 58.42))
+P('SW1', 'BattParts:SK12D07VG4', 'SK12D07VG4', 'BattParts:SK12D07VG4', (68.58, 71.12), {'1': 'PWR_G', '2': None, 'COM': G})
 CP('C1', '470uF 16V', 'VBAT', G, (81.28, 50.8))
 R('R2', '100k', 'VBAT', 'VBAT_SENSE', (35.56, 88.9))
 R('R3', '33k', 'VBAT_SENSE', G, (50.8, 88.9))
@@ -98,10 +108,11 @@ PWR_FLAGS = ['VBAT_IN', 'VBAT', 'GND', 'VSYS', '+3V3', 'VSERVO_A', 'VSERVO_B', '
 
 PROJ = 'hexapod_controller'
 TITLE = 'Hexapod 6-Servo Controller'
-SUBTITLE = 'ESP32-C3 Super Mini (socketed), 2S LiPo, 6x servo'
+SUBTITLE = 'ESP32-C3 Super Mini (socketed), 2x 18650 in series, 6x servo'
 NOTE_POS = (177.8, 220.98)
 NOTES = [
-    'Hexapod 6-servo controller - ESP32-C3, 2S LiPo (6.0-8.4 V)',
+    'Hexapod 6-servo controller - ESP32-C3, two 18650 cells in series (6.0-8.4 V). Use protected cells or a 2S protection board: there is no cell protection here.',
+    'Battery: JST PH 2.0 (J1, 2 A) or 2.54 mm terminal (J12, 6 A), pin 1 = +, one at a time. Q1 blocks a reversed battery; SW1 switches Q3 (ON = COM-1).',
     'Servo rails: 2x TPS565208 (5 A each), ~5.5 V (R4/R6 62k), regulated down to ~6.7 V battery. Rail A = servos 1-3 (left legs), rail B = servos 4-6 (right legs).',
     'SERVO_EN (IO10) enables both servo bucks; 100k pull-down keeps servos unpowered during boot.',
     'Logic: AP63200 3.3 V buck (75k/24k divider) fed from VBAT or the Super Mini 5V pin (its USB) through Schottky OR-ing; output feeds the Super Mini 3V3 pin.',

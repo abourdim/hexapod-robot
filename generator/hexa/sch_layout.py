@@ -3,7 +3,7 @@ POWER = {'GND': 'power:GND', '+3V3': 'power:+3V3', 'VBUS': 'power:VBUS',
          'VBAT': 'power:VCC', 'VSERVO_A': 'power:VCC', 'VSERVO_B': 'power:VCC'}
 
 BLOCKS = [
-    ('Battery input, reverse protection, sense', 15.24, 20.32, 91.44, 119.38),
+    ('Battery input, reverse protection, on/off, sense', 15.24, 20.32, 91.44, 119.38),
     ('Servo rails A and B: 2x 5.9 V buck (TPS565208)', 96.52, 20.32, 251.46, 119.38),
     ('Servo outputs (1-3 on rail A, 4-6 on rail B)', 256.54, 20.32, 406.4, 119.38),
     ('3.3 V logic: USB/battery OR-ing + buck (AP63200)', 15.24, 124.46, 147.32, 170.18),
@@ -12,7 +12,9 @@ BLOCKS = [
 ]
 
 PLACE = {
-    'J1': (25.4, 50.8, 180), 'Q1': (58.42, 50.8, 90), 'R1': (58.42, 63.5, 0), 'C1': (76.2, 55.88, 0),
+    'J1': (25.4, 45.72, 180), 'J12': (25.4, 60.96, 180),
+    'Q1': (45.72, 33.02, 90), 'Q3': (71.12, 33.02, 90), 'R1': (58.42, 50.8, 0), 'SW1': (71.12, 66.04, 0),
+    'C1': (83.82, 53.34, 0),
     'R2': (40.64, 88.9, 0), 'R3': (40.64, 101.6, 0), 'C2': (50.8, 99.06, 0),
     'R8': (124.46, 67.31, 0),
     # 3.3 V
@@ -39,7 +41,7 @@ for i in range(6):
     PLACE[f'R{19 + i}'] = (300.99, round(y, 2), 90)
     PLACE[f'J{3 + i}'] = (340.36, round(y - 2.54, 2), 0)
 
-FLAGS = {'#FLG01': ('VBAT_IN', 40.64, 43.18, 0), '#FLG04': ('VSYS', 48.26, 134.62, 0),
+FLAGS = {'#FLG01': ('VBAT_IN', 35.56, 53.34, 0), '#FLG04': ('VSYS', 48.26, 134.62, 0),
          '#FLG02': ('VBAT', 25.4, 223.52, 180), '#FLG03': ('GND', 43.18, 215.9, 0),
          '#FLG05': ('+3V3', 60.96, 223.52, 180), '#FLG06': ('VSERVO_A', 78.74, 223.52, 180),
          '#FLG07': ('VSERVO_B', 101.6, 223.52, 180), '#FLG08': ('VBUS', 124.46, 223.52, 180)}
@@ -50,7 +52,9 @@ PIN_LABELS = {'SRV1_PWM': ['U4.9', 'R19.1'], 'SRV2_PWM': ['U4.10', 'R20.1'], 'SR
 NOTE_POS = (17.78, 246.38)
 # inductors: name and value above, clear of the feedback resistor below
 FIELD_POS = {'Q1': {'Reference': (5.08, -6.35, None), 'Value': (-5.08, -6.35, None)},
+             'Q3': {'Reference': (5.08, -6.35, None), 'Value': (-5.08, -6.35, None)},
+             'SW1': {'Reference': (-7.62, -2.54, None), 'Value': (-7.62, 0.0, None)},
              'L1': {'Reference': (0, -5.08, None), 'Value': (0, -2.54, None)},
              'L2': {'Reference': (0, -5.08, None), 'Value': (0, -2.54, None)}}
 # readable names kept on a few wired nets (small local labels)
-NET_NAMES = ['VBAT_IN', 'VSYS', 'I2C_SDA', 'I2C_SCL']
+NET_NAMES = ['VBAT_IN', 'VSYS', 'I2C_SDA', 'I2C_SCL', 'VBAT_S', 'PWR_G']

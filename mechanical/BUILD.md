@@ -1,6 +1,6 @@
 # Hexapod: mechanical build guide
 
-A six-legged frame for 6 SG90 micro servos (4 corner swing legs + 2 middle lift legs), carrying the `hexapod_controller` board (ESP32-C3 Super Mini, 2 × buck) and a 2S LiPo.
+A six-legged frame for 6 SG90 micro servos (4 corner swing legs + 2 middle lift legs), carrying the `hexapod_controller` board (ESP32-C3 Super Mini, 2 × buck) and two 18650 cells.
 
 Every part can be 3D printed. The two body plates can instead be laser-cut from 3 mm acrylic or plywood, or ordered as PCBs ([hexapod_plates_pcb/](../hexapod_plates_pcb/README.md)), and the legs can be PCBs too ([hexapod_legs_pcb/](../hexapod_legs_pcb/README.md)).
 
@@ -26,6 +26,8 @@ The board takes a plug-in ESP32-C3 Super Mini (22.5 × 18 mm, USB-C) instead of 
 - **Height:** the Super Mini stands about 13 mm above the board, and its USB-C plug needs the board edge clear.
 - **Programming:** always through the Super Mini's own USB-C. Its blue LED (GPIO8), BOOT (GPIO9) and RESET buttons replace the ones on the old board.
 - **Power:** the board's 3.3 V buck feeds the Super Mini's 3V3 pin. Its 5V pin (USB) is fed back through a diode, so the logic runs from USB alone, without a battery. The servos only run from the battery.
+- **Top edge:** the switch and battery plugs share the Super Mini's USB-C edge. From left to right: SW1 on/off switch, J12 battery terminal, J1 battery JST, Super Mini USB-C.
+- **On/off switch (SW1):** ON connects the battery to the whole board through Q3; OFF disconnects it completely. Before first use, check with a meter which slider position connects the middle pin to the right-hand pin (that is ON); the silkscreen assumes the right-hand position.
 
 Firmware with Wi-Fi control and a calibration page is in [firmware/](../firmware/README.md). Board ordering and the full shopping list are in [ORDERING.md](../ORDERING.md).
 
@@ -95,12 +97,12 @@ Gait cycle:
 - ESP32-C3 Super Mini and 2 × 1 × 8 female headers (8.5 mm).
 - Servo screws.
 - A 10 mm Velcro strap.
-- 2S LiPo, max 80 × 36 × 18 mm (800–1000 mAh).
+- Two 18650 cells in a 2-cell series holder, max 77 × 41 × 19.5 mm (see [ORDERING.md](../ORDERING.md)).
 
 **Assembly**
 1. Push each corner servo up through its bottom-plate cut-out from below. The body goes inside the plate gap, the tabs sit against the underside, and the shaft points down. Screw it in.
 2. Melt the heat-set inserts into the middle brackets. Fit the middle servos with the shaft along the body, toward the centre of the robot, and screw each bracket under the bottom plate from above.
-3. Fit the battery and strap, then the standoffs, top plate and board, with the Super Mini's USB-C facing forward.
+3. Strap the 18650 holder to the bottom plate, then fit the standoffs, top plate and board, with the Super Mini's USB-C facing forward. Run the holder's leads to the board's top edge: JST PH plug into J1, or bare wires into the J12 terminal, + on the right-hand pin.
 4. Centre the servos, then fit the horns:
    - corner legs pointing 40° forward/backward of straight out;
    - middle legs with both feet at the same height as the corner feet.

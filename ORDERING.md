@@ -10,7 +10,7 @@ The controller board (rev B, ESP32-C3 Super Mini) is routed and passes KiCad's e
 | `hexapod_controller_hand_solder.csv` | through-hole parts you solder yourself |
 | `hexapod_controller_bom.csv`, `_schematic.pdf`, `.step`, `_3d_top.png` | full BOM, schematic, 3D model, preview |
 
-The LCSC numbers were checked on jlcpcb.com/parts on **2026-12-15**, and the 62 kΩ resistor on 2026-12-18 (stock changes daily). They are also stored in each schematic symbol's `LCSC` field, and `generator/lcsc.py` holds the table.
+The LCSC numbers were checked on jlcpcb.com/parts on **2026-12-15**, and the 62 kΩ resistor and AO4407A on 2026-12-18 (stock changes daily). They are also stored in each schematic symbol's `LCSC` field, and `generator/lcsc.py` holds the table.
 
 ## 1. PCB order (JLCPCB or similar)
 
@@ -24,7 +24,7 @@ Extended parts (JLCPCB charges a small loading fee for each), 7 in all:
 - green LED
 - 4.7 µH inductor
 - 6.8 µH inductor
-- AO4407A MOSFET
+- AO4407A MOSFET (Q1 reverse protection and Q3 on/off switch)
 - TPS565208 regulator
 - AP63200WU regulator
 
@@ -53,15 +53,17 @@ Extended parts (JLCPCB charges a small loading fee for each), 7 in all:
 | 1 × 8 female header, 2.54 mm, 8.5 mm tall (Super Mini socket) | 2 | LCSC C27438 |
 | 1 × 3 male header, 2.54 mm (servo plugs) | 6 | LCSC C32713269 or C49257 |
 | 1 × 5 male header (AUX) | 1 | LCSC C32713271 |
-| XT30 PCB plug, right angle (Amass XT30PW-M) | 1 | LCSC C431092 (an XT30PW-M variant; plain XT30PW-M is out of stock) or a hobby shop |
+| JST PH 2-pin socket, right angle, S2B-PH-K (J1, battery) | 1 | same part as on the pwr_18650_ip5306 board |
+| 2-pin screw terminal, 2.54 mm, Phoenix MPT 0,5/2-2,54 (J12, battery, alternative to J1) | 1 | same part as on the pwr_18650_ip5306 board |
+| SK12D07VG4 slide switch (SW1, on/off) | 1 | same part as on the pwr_18650_ip5306 board |
 
 ## 3. Everything else
 
 | Item | Qty |
 |---|---|
 | SG90 servo (with horns and screws) | 6 |
-| LiPo battery with XT30 plug | 2S, 800–1000 mAh, max 80 × 36 × 18 mm |
-| Battery charger | 2S balance charger |
+| 18650 Li-ion cells + 2-cell series holder with leads | 2 cells (7.4 V nominal), each rated for at least 5 A continuous. Holder max 77 × 41 × 19.5 mm (it sits between the plates). Wire the holder to a JST PH plug for J1 or into the J12 terminal: **pin 1 / + is the right-hand pin** of both, marked on the board. Use one connector at a time; the JST PH is rated 2 A, so prefer the terminal (6 A) when the robot walks hard. |
+| Battery charger | an 18650 charger: take the cells out of the holder to charge them. The board has no charger and no cell protection, so use protected cells if they fit the holder, and slide SW1 to OFF after use. |
 | M3 × 20 female-female standoffs + M3 × 6 screws (plates) | 6 + 12 |
 | M3 heat-set inserts (M3 × 4, 4.0 mm hole) + M3 × 6 screws (middle brackets) | 8 + 8 |
 | M3 × 10 standoffs + M3 × 6 screws (board) | 4 + 8 |
