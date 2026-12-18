@@ -25,25 +25,27 @@ for i, y in enumerate((33, 41, 49)):
     p(f'R{22 + i}', 72.0, y + 0.0, 0)
 
 # --- Buck A (left), U1 rot 90: GND/SW/VIN on bottom edge, inductor below ---
+# Input caps C3/C4 right beside VIN (pin 3) with GND vias between them; the return to GND (pin 1) runs through the
+# bottom-layer plane and the two vias next to pin 1. C6 (boot cap) left of pin 1, joined by locked tracks (zones_def).
 p('U1', 24, 40, 90)
-p('L1', 24, 48.5, 270)
-p('C6', 20.5, 42.5, 90)
-p('C5', 27.3, 41.4, 0)
-p('C3', 30.0, 44.0, 90); p('C4', 32.5, 44.0, 90)
+p('L1', 24, 49.8, 270)
+p('C6', 20.5, 42.5, 270)
+p('C5', 27.0, 38.95, 90)
+p('C3', 27.0, 42.9, 270); p('C4', 29.5, 42.9, 270)
 p('R4', 26.5, 35.5, 90); p('R5', 28.5, 35.5, 90)
-p('C7', 20.5, 56.5, 90); p('C8', 23.5, 56.5, 90)
+p('C7', 20.5, 57.3, 270); p('C8', 23.5, 57.3, 270)
 p('C9', 11.5, 60.0, 0)
 
-# --- Buck B (right), U2 rot 270: VIN/SW/GND on top edge, inductor above ---
+# --- Buck B (right), U2 rot 270: VIN/SW/GND on top edge, inductor above (buck A mirrored) ---
 p('U2', 60, 44, 270)
-p('L2', 60, 35.5, 90)
+p('L2', 60, 34.2, 90)
 p('C13', 63.5, 41.5, 90)
-p('C12', 56.0, 43.2, 180)
-p('C10', 54.0, 40.0, 90); p('C11', 51.5, 40.0, 90)
+p('C12', 57.0, 45.05, 270)
+p('C10', 57.0, 41.1, 90); p('C11', 54.5, 41.1, 90)
 p('R6', 57.5, 48.5, 90); p('R7', 55.5, 48.5, 90)
 p('C14', 66.5, 30.0, 90); p('C15', 69.0, 30.0, 90)
 p('C16', 64.0, 58.0, 180)
-p('R8', 48.5, 47.0, 90)
+p('R8', 48.5, 50.5, 90)
 
 # --- 3.3 V buck + OR-ing, centre ---
 p('U3', 42, 32.0, 0)

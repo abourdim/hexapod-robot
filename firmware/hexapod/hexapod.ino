@@ -23,6 +23,7 @@ const float CORNER_AMP = 22.0f;              // corner swing, +/- degrees
 const float MID_AMP = 20.0f;                 // middle leg rock, +/- degrees
 const float VBAT_STOP = 6.6f;                // 2S: cut servo power below this (3.3 V/cell)
 const float VBAT_WARN = 7.0f;
+const uint32_t LOW_SLEEP_MS = 30000;        // after the cutoff, show the warning this long, then deep sleep
 
 // ---------------- board pins (hexapod_controller rev B) ----------------
 enum { FL, ML, RL, FR, MR, RR, NSERVO };
@@ -200,7 +201,7 @@ void setup() {
 }
 
 void loop() {
-  static uint32_t last = millis(), lastBatt = 0, lastBlink = 0;
+  static uint32_t last = millis(), lastBatt = 0, lastBlink = 0, lowSince = 0;
   server.handleClient();
   serialControl();
   uint32_t now = millis();
@@ -208,8 +209,17 @@ void loop() {
     lastBatt = now;
     vbat = 0.8f * vbat + 0.2f * readBattery();
     if (vbat > 3.0f && vbat < VBAT_STOP && !lowBatt) {   // >3 V: ignore USB-only power (no battery)
-      lowBatt = true; walking = false; servoPower(false);
+      lowBatt = true; walking = false; servoPower(false); lowSince = now;
       Serial.println("Battery low: servos off. Charge the 2S pack.");
+    }
+    // The pack has no protection circuit: staying awake (~45 mA from the pack) would run it below a safe voltage in
+    // hours. Deep sleep instead; SERVO_EN's pull-down keeps the servo converters off. Unplug or reset to wake.
+    if (lowBatt && now - lowSince > LOW_SLEEP_MS) {
+      Serial.println("Battery low: sleeping. Charge the pack, then reconnect it.");
+      Serial.flush();
+      WiFi.mode(WIFI_OFF);
+      digitalWrite(PIN_LED, HIGH);                        // LED off
+      esp_deep_sleep_start();
     }
   }
   if (now - last >= 20) {                  // 50 Hz control loop

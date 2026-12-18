@@ -28,7 +28,7 @@ If the upload does not start, hold BOOT on the Super Mini, tap RESET, release BO
 
 The serial monitor (115200 baud) also works: `w` `s` `a` `d` walk, space stops, `c` centres all servos.
 
-The Super Mini's blue LED blinks slowly when standing, faster when walking, and very fast on low battery (servo power is then cut below 6.6 V).
+The Super Mini's blue LED blinks slowly when standing, faster when walking, and very fast on low battery: servo power is then cut below 6.6 V, and 30 s later the board goes into deep sleep so it doesn't run the pack flat. Charge the pack, then reconnect it (or press RESET) to wake it.
 
 ## First-time calibration (do this before fitting the horns)
 

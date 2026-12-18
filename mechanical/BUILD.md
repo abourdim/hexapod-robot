@@ -133,4 +133,4 @@ Gait cycle:
   - actual walking.
 
   Torque is only estimated. Expect about 0.7 kg·cm at the middle leg, against about 1.8 kg·cm for an SG90. The rough all-up mass is 210–230 g.
-- **Power:** the board feeds the servos 5.9 V, which is inside the SG90's 4.8–6 V range but at the top of it. To run them cooler, change the 68 kΩ top feedback resistor of each buck converter to 56 kΩ, which gives about 5.0 V.
+- **Power:** the board feeds the servos 5.47 V, inside the SG90's 4.8–6 V range, and holds it down to about 6.7 V of battery. To run them cooler, change the 62 kΩ top feedback resistor of each buck converter (R4, R6) to 56 kΩ, which gives about 5.0 V.

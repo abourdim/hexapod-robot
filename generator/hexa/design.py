@@ -27,7 +27,9 @@ R('R2', '100k', 'VBAT', 'VBAT_SENSE', (35.56, 88.9))
 R('R3', '33k', 'VBAT_SENSE', G, (50.8, 88.9))
 C('C2', '100nF', 'VBAT_SENSE', G, (66.04, 88.9))
 
-# ---------------- Servo buck A / B (TPS565208, 5 A, ~5.9 V) ----------------
+# ---------------- Servo buck A / B (TPS565208, 5 A, ~5.5 V) ----------------
+# Vout = 0.760 V x (1 + 62k/10k) = 5.47 V. Max duty is ~85 % (280 ns min off-time at ~550 kHz), so the rail stays
+# in regulation down to about 6.7 V of battery; at the earlier 5.9 V it dropped out below ~7.2 V.
 def buck(n, x0, y0, U, cin, cb, cbst, L, rt, rb, co, cbulk):
     P(U, 'Regulator_Switching:TPS565208', 'TPS565208', 'Package_TO_SOT_SMD:SOT-23-6', (x0, y0),
       {'3': 'VBAT', '5': 'SERVO_EN', '1': G, '2': f'SW_{n}', '6': f'BST_{n}', '4': f'FB_{n}'})
@@ -37,7 +39,7 @@ def buck(n, x0, y0, U, cin, cb, cbst, L, rt, rb, co, cbulk):
     C(cbst, '100nF', f'BST_{n}', f'SW_{n}', (x0 + 25.4, y0 - 12.7))
     P(L, 'Device:L', '4.7uH 6.5A', 'Inductor_SMD:L_Bourns_SRP7028A_7.3x6.6mm', (x0 + 38.1, y0 - 12.7),
       {'1': f'SW_{n}', '2': f'VSERVO_{n}'})
-    R(rt, '68k', f'VSERVO_{n}', f'FB_{n}', (x0 + 25.4, y0 + 15.24))
+    R(rt, '62k', f'VSERVO_{n}', f'FB_{n}', (x0 + 25.4, y0 + 15.24))
     R(rb, '10k', f'FB_{n}', G, (x0 + 38.1, y0 + 15.24))
     C(co[0], '22uF 16V', f'VSERVO_{n}', G, (x0 + 53.34, y0 + 2.54), C1206)
     C(co[1], '22uF 16V', f'VSERVO_{n}', G, (x0 + 63.5, y0 + 2.54), C1206)
@@ -100,7 +102,7 @@ SUBTITLE = 'ESP32-C3 Super Mini (socketed), 2S LiPo, 6x servo'
 NOTE_POS = (177.8, 220.98)
 NOTES = [
     'Hexapod 6-servo controller - ESP32-C3, 2S LiPo (6.0-8.4 V)',
-    'Servo rails: 2x TPS565208 (5 A each), ~5.9 V. Rail A = servos 1-3 (left legs), rail B = servos 4-6 (right legs).',
+    'Servo rails: 2x TPS565208 (5 A each), ~5.5 V (R4/R6 62k), regulated down to ~6.7 V battery. Rail A = servos 1-3 (left legs), rail B = servos 4-6 (right legs).',
     'SERVO_EN (IO10) enables both servo bucks; 100k pull-down keeps servos unpowered during boot.',
     'Logic: AP63200 3.3 V buck (75k/24k divider) fed from VBAT or the Super Mini 5V pin (its USB) through Schottky OR-ing; output feeds the Super Mini 3V3 pin.',
     'VBAT_SENSE = VBAT x 33/133 on IO4 (ADC1_CH4), use 11 dB attenuation.',

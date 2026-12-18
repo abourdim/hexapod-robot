@@ -10,7 +10,7 @@ The controller board (rev B, ESP32-C3 Super Mini) is routed and passes KiCad's e
 | `hexapod_controller_hand_solder.csv` | through-hole parts you solder yourself |
 | `hexapod_controller_bom.csv`, `_schematic.pdf`, `.step`, `_3d_top.png` | full BOM, schematic, 3D model, preview |
 
-The LCSC numbers were checked on jlcpcb.com/parts on **2026-12-15** (stock changes daily). They are also stored in each schematic symbol's `LCSC` field, and `generator/lcsc.py` holds the table.
+The LCSC numbers were checked on jlcpcb.com/parts on **2026-12-15**, and the 62 kΩ resistor on 2026-12-18 (stock changes daily). They are also stored in each schematic symbol's `LCSC` field, and `generator/lcsc.py` holds the table.
 
 ## 1. PCB order (JLCPCB or similar)
 
@@ -35,6 +35,7 @@ Extended parts (JLCPCB charges a small loading fee for each), 7 in all:
 | AP63203WU (3.3 V) | Out of stock everywhere. The board uses **AP63200WU** (C2071868, same pinout) with a 75 k / 24 k divider for 3.30 V, a 100 pF feed-forward capacitor and a 6.8 µH inductor, as the Diodes datasheet recommends. |
 | TPS565208 (C2650336) | 438 in stock: fine for prototypes. |
 | 470 µF electrolytics | Rubycon 16TZV470M8X10.5 (C88736, 16 V) for every 470 µF position. |
+| 62 kΩ (R4, R6, C23221) | Sets both servo rails to 5.47 V. The TPS565208 switches on at most ~85 % of the time, so 5.47 V stays regulated down to about 6.7 V of battery; the earlier 5.9 V (68 kΩ) dropped out below ~7.2 V. A "preferred" extended part: JLCPCB loads it without the extended-part fee. |
 
 ### Optional: PCB legs
 

@@ -15,7 +15,7 @@ Running a one-day build workshop (ages 12 and up)? The workshop kit has teasers,
 
 | Folder | Contents |
 |---|---|
-| [hexapod_controller/](hexapod_controller/) | KiCad 9 controller board: ESP32-C3 Super Mini socket, 5.9 V servo buck, 3.3 V buck, 6 servo outputs. Order files in `fab/`. |
+| [hexapod_controller/](hexapod_controller/) | KiCad 9 controller board: ESP32-C3 Super Mini socket, 5.5 V servo bucks, 3.3 V buck, 6 servo outputs. Order files in `fab/`. |
 | [hexapod_legs_pcb/](hexapod_legs_pcb/README.md) | Optional: the six legs as FR4 parts instead of printed. |
 | [hexapod_plates_pcb/](hexapod_plates_pcb/README.md) | Optional: the two frame plates as one FR4 board instead of printed. |
 | [mechanical/](mechanical/BUILD.md) | Frame: STL, STEP and DXF files, the assembly STEP, Tinkercad files, and the FreeCAD scripts that make them. |
