@@ -355,6 +355,34 @@
       {
         "netclass": "Power",
         "pattern": "SYS"
+      },
+      {
+        "netclass": "HighCurrent",
+        "pattern": "Net-(J1-Pin_2)"
+      },
+      {
+        "netclass": "HighCurrent",
+        "pattern": "Net-(U1-SW)"
+      },
+      {
+        "netclass": "HighCurrent",
+        "pattern": "Net-(U2-SW)"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "Net-(D1-K)"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "Net-(U3-SW)"
+      },
+      {
+        "netclass": "HighCurrent",
+        "pattern": "/VBAT_IN"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/VSYS"
       }
     ]
   },
