@@ -76,7 +76,7 @@ const INFO = {
     title: 'Hexapod, 6 × SG90', h2: 'Hexapod frame',
     text: 'One servo per leg cannot both swing and lift a foot, so the four corner legs swing fore and aft while the two middle legs rock up and down. Pushing one middle leg down tilts the body about the opposite corner feet and lifts that side by about 12 mm; the lifted corners swing forward while the grounded ones push back. Same 6 servo outputs as the board.',
     parts: [['Bottom plate (print or 3 mm laser-cut)', 1, '164 × 96 × 3'], ['Top plate (print or 3 mm laser-cut)', 1, '164 × 96 × 3'], ['Middle servo bracket', 2, '38 × 22 × 24'], ['Corner leg', 4, '68 × 43 × 12'], ['Middle leg', 2, '56 × 49 × 5']],
-    hw: [['SG90 servos', '6'], ['M3 × 20 F-F standoff + 2 × M3 × 6 (plates)', '6'], ['M3 heat-set insert + M3 × 6 (middle brackets)', '8'], ['M3 × 10 standoff + 2 × M3 × 6 (board)', '4'], ['ESP32-C3 Super Mini + 2 × 1×8 female header', '1'], ['M2 self-tapping, from the servo bags', '12 + horn screws'], ['2S LiPo, max 80 × 36 × 18 mm', '1']]
+    hw: [['SG90 servos', '6'], ['M3 × 20 F-F standoff + 2 × M3 × 6 (plates)', '6'], ['M3 heat-set insert + M3 × 6 (middle brackets)', '8'], ['M3 × 10 standoff + 2 × M3 × 6 (board)', '5'], ['ESP32-C3 Super Mini + 2 × 1×8 female header', '1'], ['M2 self-tapping, from the servo bags', '12 + horn screws'], ['18650 cell (in the board\'s holder)', '1']]
   }
 };
 const COL = {frame: 0x2b2c2f, leg: 0xffd400, servo: 0x2f62d6, horn: 0xf3f3ef, battery: 0x8c9196};
@@ -263,7 +263,7 @@ getJSON('cad/robots.json', d => d.robots).then(async J => {
   tag('ESP32-C3 Super Mini', robots.hex.userData.board.userData.supermini, new THREE.Vector3(0, 0, 14));
   tag('Middle lift leg', find(robots.hex, 'ML_leg'));
   tag('Corner swing leg', find(robots.hex, 'FR_leg'));
-  tag('2S LiPo', find(robots.hex, 'battery'));
+  tag('18650 cell', find(robots.hex, 'battery'));
   document.getElementById('load').remove();
   setRobot('hex');
   requestAnimationFrame(frame);

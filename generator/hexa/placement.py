@@ -1,5 +1,5 @@
 # Board-relative placement: ref -> (x, y, rotation_deg, side)
-W, H = 84.0, 76.0
+W, H = 84.0, 100.0                   # 84 x 76 controller + a bottom strip for the 18650 holder
 OX, OY = 100.0, 100.0
 PLACE = {}
 def p(ref, x, y, rot=0, side='F'): PLACE[ref] = (x, y, rot, side)
@@ -67,3 +67,5 @@ p('C1', 17.5, 26.5, 180)
 
 # mounting holes
 p('H1', 4.0, 72.0); p('H2', 80.0, 72.0); p('H3', 4.0, 22.0); p('H4', 80.0, 58.0)
+# 18650 holder along the bottom edge: pad 1 (+) left, its centre M3 hole (42, 88.2) is a fifth board mount
+p('BT1', 5.55, 88.2, 0)

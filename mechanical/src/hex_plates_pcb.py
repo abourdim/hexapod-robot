@@ -49,10 +49,7 @@ def rect(x0, y0, x1, y1, w=0.2):
     c = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
     for i in range(4): lines.append(dict(a=list(c[i]), b=list(c[(i + 1) % 4]), w=w, back=False))
 def text(s, x, y, size, ang=0.0, back=False): texts.append(dict(s=s, x=x, y=y, ang=ang, size=size, back=back))
-bx, by, _ = H.BATTERY
-rect(-bx / 2, -by / 2, bx / 2, by / 2)
 text('HEXAPOD  BOTTOM PLATE', 0, 4, 2.0)
-text('battery 18650  %d x %d' % (bx, by), 0, -4, 1.4)
 xs = [H.board_xy(*c)[0] for c in ((0, 0), (H.BOARD['w'], H.BOARD['h']))]
 ys = [H.board_xy(*c)[1] for c in ((0, 0), (H.BOARD['w'], H.BOARD['h']))]
 rect(min(xs), min(ys) + DY, max(xs), max(ys) + DY)

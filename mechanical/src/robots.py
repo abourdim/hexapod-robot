@@ -22,11 +22,13 @@ class Hex:
     CORNER_DIR = 40.0                    # neutral leg direction, degrees from lateral toward front/rear
     YM, ZM, XW = 50.0, -12.5, 15.7       # middle shaft Y, Z, wall plane |X|
     FOOT_Z = -55.0
-    BOARD = dict(w=84.0, h=76.0, holes=[(4, 72), (80, 72), (4, 22), (80, 58)],
+    # 84 x 100 board; the 18650 holder sits on its rear strip, and the holder's own centre hole (42, 88.2) is the
+    # fifth standoff
+    BOARD = dict(w=84.0, h=100.0, holes=[(4, 72), (80, 72), (4, 22), (80, 58), (42, 88.2)],
                  step='hexapod_controller/fab/hexapod_controller.step',
                  tex='hex_board.jpg',
                  supermini=(42.0, 10.76))
-    BATTERY = (77.0, 21.0, 19.5)         # one 18650 cell in a single-cell holder, placeholder block
+    CELL = (42.0, 88.2, 9.3, 65.2)       # 18650 in the on-board holder: PCB centre x, y, radius, length (along PCB x)
     CORNERS = [('FL', 1, 1), ('RL', -1, 1), ('FR', 1, -1), ('RR', -1, -1)]
     MIDS = [('ML', 1), ('MR', -1)]
     STANDOFFS = [(45, 20), (45, -20), (-45, 20), (-45, -20), (76, 0), (-76, 0)]
@@ -128,19 +130,20 @@ class Hex:
                 p = apply(S, (x, 0, z))
                 mid_holes.append(zcyl(M3_CLEAR / 2, p.x, p.y, -1, 40))
         so = [zcyl(M3_CLEAR / 2, x, y, -1, 40) for (x, y) in self.STANDOFFS]
-        strap = [capsule((-8, s * 21), (8, s * 21), 1.6, -1, 40) for s in (-1, 1)]
         midwire = [capsule((-33, 22), (-23, 22), 2.5, -1, 40), capsule((23, -22), (33, -22), 2.5, -1, 40)]
         boardh = [zcyl(1.6, *self.board_xy(*h), -1, 40) for h in self.BOARD['holes']]
         slots = [capsule((s * 56, -12), (s * 56, 12), 3.0, -1, 40) for s in (-1, 1)] + \
                 [capsule((-46, -8), (-46, 8), 3.0, -1, 40)]
-        return cut(bot, sc + mid_holes + so + strap + midwire), cut(top, so + boardh + slots)
+        return cut(bot, sc + mid_holes + so + midwire), cut(top, so + boardh + slots)
 
     def assembly(self, a_corner=0.0, a_mid=0.0, pilot=PILOT_PRINT):
         P = []
         bot, top = self.plates(pilot)
         P += [('plate_bottom', bot, 'frame', None), ('plate_top', top, 'frame', None)]
-        bx, by, bz = self.BATTERY
-        P.append(('battery', box(-bx / 2, bx / 2, -by / 2, by / 2, self.PT, self.PT + bz), 'battery', None))
+        cx, cy, r, ln = self.CELL                    # cell axis along PCB x = robot Y, 1.2 mm above the board top
+        x, y = self.board_xy(cx, cy)
+        zc = self.BOARD_Z + 1.6 + 1.2 + r
+        P.append(('battery', cyl(r, (x, y - ln / 2, zc), (0, 1, 0), ln), 'battery', None))
         cl, ml, mb, sv, hn = self.corner_leg(), self.mid_leg(), self.mid_bracket(), sg90_model(), horn_model(0)
         hn_mid = horn_model(math.degrees(math.atan2(-8, 30)))
         for (n, sx, sy) in self.CORNERS:

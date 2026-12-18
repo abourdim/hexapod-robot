@@ -15,7 +15,7 @@ BLOCKS = [
 
 PLACE = {
     # battery input
-    'J1': (22.86, 58.42, 180), 'J12': (22.86, 71.12, 180),
+    'J1': (22.86, 58.42, 180), 'J12': (22.86, 71.12, 180), 'BT1': (60.96, 63.5, 0),
     'Q1': (33.02, 33.02, 90), 'R1': (43.18, 48.26, 0),
     'C1': (78.74, 50.8, 0),
     'R11': (30.48, 91.44, 0), 'C11': (30.48, 109.22, 0), 'U2': (53.34, 99.06, 0), 'R13': (73.66, 104.14, 0),
@@ -59,7 +59,7 @@ PORTS = {'BAT_IN': [(27.94, 81.28, 'left')], 'BAT_N': [(27.94, 119.38, 'left')],
          'VBAT_SENSE': [(124.46, 200.66, 'right')]}
 PIN_LABELS = {
     # battery connectors: a label on each pin, the two inputs sit in parallel
-    'BAT_IN': ['J1.1', 'J12.1'], 'BAT_N': ['J1.2', 'J12.2'],
+    'BAT_IN': ['J1.1', 'J12.1', 'BT1.1'], 'BAT_N': ['J1.2', 'J12.2', 'BT1.2'],
     # IP5306 LED pins to the four charlieplexed LEDs
     'IP_LED1': ['U1.2', 'D1.2', 'D2.1'], 'IP_LED2': ['U1.3', 'D3.2', 'D4.1'], 'IP_LED3': ['U1.4', 'D1.1', 'D3.1'],
     # ESP32 signals to the other blocks

@@ -43,6 +43,19 @@ LOCKED_TRACKS += [
     ('BAT_N', 19.3, 8.4, 19.3, 11.3, 0.8), ('BAT_N', 19.3, 11.3, 17.46, 11.3, 0.6),
 ]
 # other locked vias: (net, x, y)
+# 18650 holder BT1 (bottom strip) to the battery inputs, both on the bottom layer up the free column left of the
+# VBAT trunk (the servo-rail bar crosses the board on the top layer).
+LOCKED_TRACKS += [
+    # +: pad 1 (left) up and right under the holder (3 mm), up the column (2 mm) into the terminal's pin 1
+    ('BAT_IN', 5.55, 88.2, 5.55, 80.0, 3.0, 'B'), ('BAT_IN', 5.55, 80.0, 17.3, 80.0, 3.0, 'B'),
+    ('BAT_IN', 17.3, 80.0, 17.3, 6.0, 2.0, 'B'), ('BAT_IN', 17.3, 6.0, 17.8, 5.5, 1.4, 'B'),
+    ('BAT_IN', 17.8, 5.5, 17.8, 3.65, 1.4, 'B'),
+    # -: pad 2 (right) down and left under the holder, below its centre hole (4 mm), up the column (2.4 mm) and
+    # into J1 pin 2
+    ('BAT_N', 78.45, 88.2, 78.45, 94.5, 3.0, 'B'), ('BAT_N', 78.45, 94.5, 20.4, 94.5, 4.0, 'B'),
+    ('BAT_N', 20.4, 94.5, 20.4, 11.6, 2.4, 'B'), ('BAT_N', 20.4, 11.6, 22.6, 9.4, 1.2, 'B'),
+    ('BAT_N', 22.6, 9.4, 22.6, 6.8, 1.2, 'B'),
+]
 LOCKED_VIAS = [('VBAT', 23.4, 17.0), ('VBAT', 30.0, 37.3), ('VBAT', 23.4, 26.5)]
 # GND vias placed before routing: between the VBOOST caps' GND pads, beside C6/C5, and at the 8205A
 GND_VIAS = [(40.65, 50.9), (43.15, 50.9), (27.0, 43.5), (29.0, 48.8), (9.9, 11.3), (9.9, 10.0)]

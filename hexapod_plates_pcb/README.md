@@ -5,7 +5,7 @@ An optional replacement for the hexapod's 3 mm printed or laser-cut plates, made
 ![top](fab/hexapod_plates_pcb_top.png)
 
 The silkscreen marks where things go:
-- **Bottom plate:** the battery outline, FL/FR/RL/RR next to the corner-servo cut-outs, and FRONT.
+- **Bottom plate:** FL/FR/RL/RR next to the corner-servo cut-outs, and FRONT. The battery now sits in a holder on the controller board, not between the plates.
 - **Top plate:** the controller-board outline and FRONT.
 
 ## Order
@@ -27,7 +27,7 @@ The plates go in exactly like the printed ones. Three differences:
 
 ## Fit
 
-The robot CAD has this variant, `Hex('pcb', 'pcb')` in `mechanical/src/robots.py`: PCB legs plus PCB plates. I ran the leg-motion sweep: corner servos −30° to +30° in five steps, middle servos −30°, 0 and +30°, 15 poses in total. No parts clash. The battery keeps 3 mm of clearance under the top plate. The firmware needs no change.
+The robot CAD has this variant, `Hex('pcb', 'pcb')` in `mechanical/src/robots.py`: PCB legs plus PCB plates. I ran the leg-motion sweep: corner servos −30° to +30° in five steps, middle servos −30°, 0 and +30°, 15 poses in total. No parts clash, including the controller board and its 18650 holder. The firmware needs no change.
 
 `plates_pcb.step` has both plates in their place on the robot, for checking in CAD.
 
