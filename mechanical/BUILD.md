@@ -26,7 +26,7 @@ The board takes a plug-in ESP32-C3 Super Mini (22.5 × 18 mm, USB-C) instead of 
 - **Height:** the Super Mini stands about 13 mm above the board, and its USB-C plug needs the board edge clear.
 - **Programming:** always through the Super Mini's own USB-C. Its blue LED (GPIO8), BOOT (GPIO9) and RESET buttons replace the ones on the old board.
 - **Power:** the board's 3.3 V regulator feeds the Super Mini's 3V3 pin, and its 5V pin is not connected. The board's own 6-pin USB-C (J2) is for charging only; programming goes through the Super Mini.
-- **Battery:** the 18650 holder (BT1) sits on the board's rear strip; its centre hole takes the fifth standoff. J1 and J12 are for an outside cell or pack instead. Use one source at a time.
+- **Battery:** the 18650 holder (BT1) sits on the board's rear strip. J1 and J12 are for an outside cell or pack instead. Use one source at a time.
 - **Top edge:** all the plugs and the switch are on the same edge as the Super Mini's USB-C. From left to right: SW1 on/off switch, J12 battery terminal, J1 battery JST, Super Mini USB-C, J2 charging USB-C.
 - **On/off switch (SW1):** ON turns on the 3.3 V regulator, and the firmware then switches the servo rail. OFF turns off the logic and the servo rail; the IP5306 stays on the cell, so USB-C still charges it with the robot off. The four green LEDs along the bottom edge show the charge level. Before first use, check with a meter which slider position connects the middle pin to the right-hand pin (that is ON); the silkscreen assumes the right-hand position.
 
@@ -94,7 +94,7 @@ Gait cycle:
 - 6 × SG90.
 - 6 × M3 × 20 F-F standoffs between the plates, with 12 × M3 × 6 screws.
 - 8 × M3 heat-set inserts (M3 × 4, 4.0 mm hole) and 8 × M3 × 6 screws for the middle brackets.
-- 5 × M3 × 10 standoffs, 9 × M3 × 6 screws and 1 × M3 × 8 screw for the board (the fifth standoff sits under the holder's centre hole).
+- 4 × M3 × 10 standoffs and 8 × M3 × 6 screws for the board.
 - ESP32-C3 Super Mini and 2 × 1 × 8 female headers (8.5 mm).
 - Servo screws.
 - One 18650 cell for the board's holder (see [ORDERING.md](../ORDERING.md)).
@@ -102,7 +102,7 @@ Gait cycle:
 **Assembly**
 1. Push each corner servo up through its bottom-plate cut-out from below. The body goes inside the plate gap, the tabs sit against the underside, and the shaft points down. Screw it in.
 2. Melt the heat-set inserts into the middle brackets. Fit the middle servos with the shaft along the body, toward the centre of the robot, and screw each bracket under the bottom plate from above.
-3. Solder the 18650 holder (BT1) onto the board's rear strip, its + end at the + mark, and trim its pins flush underneath. Fit the plate standoffs and top plate, then the board on five M3 × 10 standoffs, with the Super Mini's USB-C facing forward and the holder at the rear. The fifth standoff goes under the holder: screw it on with an M3 × 8 from inside the holder, before the cell goes in. Then put the cell in.
+3. Solder one 18650 holder (BT1: MYOUNG A1AJ006 or A1BJ033, or MPD BH-18650-PC) onto the board's rear strip, its + end at the + mark (the A1AJ006's spring end at the − mark), and trim its pins flush underneath. Fit the plate standoffs and top plate, then the board on four M3 × 10 standoffs, with the Super Mini's USB-C facing forward and the holder at the rear. None of the three holders has a centre hole, so leave out the fifth standoff under the holder's centre hole: the four corner standoffs carry the board. Then put the cell in.
 4. Centre the servos, then fit the horns:
    - corner legs pointing 40° forward/backward of straight out;
    - middle legs with both feet at the same height as the corner feet.

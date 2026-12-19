@@ -44,7 +44,7 @@ The AO3401A and 2N7002 MOSFETs and the 2 Ω and 100 Ω resistors are basic parts
 | AO3401A (Q3, C15127) + 2N7002 (Q4, Q5, C8545) | Q3 switches the IP5306's 5 V onto the servo rail when the firmware sets SERVO_EN (via Q4). Q5 presses the IP5306's KEY for the firmware: an open-drain switch, so KEY stays released when SW1 is OFF and the ESP32 is unpowered. |
 | HRO TYPE-C-31-M-17 (J2, C283540) | 6-pin power-only USB-C for charging, same part as the power board. Programming stays on the Super Mini's own USB-C. |
 | 470 µF electrolytics | Rubycon 16TZV470M8X10.5 (C88736, 16 V) for both 470 µF positions. |
-| 18650 holder (BT1) | On the board's rear strip, the same holder as BT1 on the pwr_18650_ip5306 board. The board grew from 84 × 76 to 84 × 100 mm to carry it. Its leads run up the bottom layer to J1 and J12, about 55 mΩ for both together, so about 0.17 V is lost at the 3.2 A peak (0.05 V at 1 A). Pad 1 (left end, marked +) is assumed to be +, as on the power board: check your holder with a meter before you solder it. |
+| 18650 holder (BT1) | On the board's rear strip: any one of MYOUNG BH-18650-A1AJ006 (C5290175), MYOUNG BH-18650-A1BJ033 (C49215505) or MPD BH-18650-PC (C5339083): the board's universal footprint has a 3.0 × 6.0 mm plated slot at each end that takes the pins of all three. The board grew from 84 × 76 to 84 × 100 mm to carry it. Its leads run up the bottom layer to J1 and J12, about 55 mΩ for both together, so about 0.17 V is lost at the 3.2 A peak (0.05 V at 1 A). Pad 1 (left end, marked +) is +. The A1AJ006 has a coil spring at its − end: put that end at the − mark (pad 2). The other two holders are symmetric. |
 
 ### Optional: PCB legs
 
@@ -69,7 +69,7 @@ The AO3401A and 2N7002 MOSFETs and the 2 Ω and 100 Ω resistors are basic parts
 | JST PH 2-pin socket, right angle, S2B-PH-K (J1, battery) | 1 | same part as on the pwr_18650_ip5306 board |
 | 2-pin screw terminal, 2.54 mm, Phoenix MPT 0,5/2-2,54 (J12, battery, alternative to J1) | 1 | same part as on the pwr_18650_ip5306 board |
 | SK12D07VG4 slide switch (SW1, on/off) | 1 | same part as on the pwr_18650_ip5306 board |
-| 18650 holder, PCB pins 72.9 mm apart, one M3 centre hole (BT1) | 1 | LCSC C5339083, same part as on the pwr_18650_ip5306 board |
+| 18650 holder (BT1) | 1 | Any one of LCSC C5290175 (MYOUNG BH-18650-A1AJ006), C49215505 (MYOUNG BH-18650-A1BJ033) or C5339083 (MPD BH-18650-PC) |
 
 ## 3. Everything else
 
@@ -80,7 +80,7 @@ The AO3401A and 2N7002 MOSFETs and the 2 Ω and 100 Ω resistors are basic parts
 | Battery charger | none: the board charges the cell over its USB-C (J2) |
 | M3 × 20 female-female standoffs + M3 × 6 screws (plates) | 6 + 12 |
 | M3 heat-set inserts (M3 × 4, 4.0 mm hole) + M3 × 6 screws (middle brackets) | 8 + 8 |
-| M3 × 10 standoffs + M3 × 6 screws (board) | 5 + 9, plus 1 × M3 × 8 through the holder's centre hole |
+| M3 × 10 standoffs + M3 × 6 screws (board) | 4 + 8 |
 | PLA or PETG filament (or 3 mm acrylic/plywood for the two plates) | under 150 g |
 | USB-C cable (programming and charging) | 1 |
 
