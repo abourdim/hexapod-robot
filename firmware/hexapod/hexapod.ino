@@ -15,14 +15,28 @@
 #include <WebServer.h>
 #include <Preferences.h>
 
+// ---------------- board version ----------------
+// 0 = hexapod_controller (one 18650, IP5306 charger and 5 V boost, servo rail switch)
+// 1 = hexapod_controller_2s (two 18650 in series, LM2596 5 V, no charger): set it here or with -DBOARD_2S=1
+#ifndef BOARD_2S
+#define BOARD_2S 0
+#endif
+
 // ---------------- user settings ----------------
 const char *AP_PASSWORD = "robot1234";       // at least 8 characters
 const float US_PER_DEG = 2000.0f / 180.0f;   // SG90: about 500-2500 us over 180 deg
 const float GAIT_PERIOD_S = 2.0f;            // one full step cycle
 const float CORNER_AMP = 22.0f;              // corner swing, +/- degrees
 const float MID_AMP = 20.0f;                 // middle leg rock, +/- degrees
+#if BOARD_2S
+const float VBAT_STOP = 6.8f;                // 2 x 18650: cut servo pulses below 3.4 V per cell (no protection IC)
+const float VBAT_WARN = 7.2f;
+const float VBAT_RATIO = 3.0f;               // VBAT / 3
+#else
 const float VBAT_STOP = 3.4f;                // one 18650: cut servo power below this (the DW01A cuts at 2.5 V)
 const float VBAT_WARN = 3.6f;
+const float VBAT_RATIO = 2.0f;               // VBAT / 2
+#endif
 const uint32_t LOW_SLEEP_MS = 30000;        // after the cutoff, show the warning this long, then deep sleep
 
 // ---------------- board pins (hexapod_controller rev B) ----------------
@@ -31,11 +45,10 @@ const char *NAMES[NSERVO] = {"S1 front-left", "S2 middle-left", "S3 rear-left",
                              "S4 front-right", "S5 middle-right", "S6 rear-right"};
 const int SERVO_PIN[NSERVO] = {5, 6, 7, 0, 1, 21};  // S1..S6
 const int PIN_SERVO_EN = 10;                        // high = servo rail switch (Q3) on
-const int PIN_VBAT = 4;                             // VBAT / 2
+const int PIN_VBAT = 4;                             // VBAT / 2 (2s board: VBAT / 3)
 const int PIN_BOOST_SENSE = 3;                      // IP5306 5 V output x 68/168 (about 2.1 V when the boost runs)
 const int PIN_IP_KEY = 20;                          // high 150 ms: Q5 pulls the IP5306 KEY low = short press
 const int PIN_LED = 8;                              // Super Mini blue LED, active low
-const float VBAT_RATIO = 2.0f;
 
 // Geometry signs from the CAD (mechanical/src/robots.py, robot_3d/cad/robots.json):
 // a positive angle x CORNER_FWD moves that corner foot forward; x MID_DOWN pushes that middle foot down.
@@ -57,12 +70,19 @@ void writeServo(int i, float deg) {
   deg = constrain(deg + trim[i], -80.0f, 80.0f);
   angle[i] = deg;
   float us = 1500.0f + (reversed ? -deg : deg) * US_PER_DEG;
-  ledcWrite(SERVO_PIN[i], (uint32_t)(us * 16384.0f / 20000.0f));   // 50 Hz, 14-bit
+  // 2-cell board: no servo rail switch, so "servos off" means no pulses (the servos go limp)
+  ledcWrite(SERVO_PIN[i], (BOARD_2S && !powered) ? 0 : (uint32_t)(us * 16384.0f / 20000.0f));   // 50 Hz, 14-bit
 }
 
 // The IP5306 turns its 5 V boost off after 32 s below about 45 mA (servos off, or idle). A short KEY
 // press turns it back on. Two presses within 1 s would turn it off, so presses are at least 2 s apart
 // and only made when the 5 V output is measured off.
+#if BOARD_2S
+// 2-cell board: the LM2596 runs whenever SW1 is ON, so there is no boost to wake. SERVO_EN, BST_SENSE and
+// IP_KEY are not connected there.
+bool boostOn() { return true; }
+bool wakeBoost() { return true; }
+#else
 float readBoost() {
   uint32_t mv = 0;
   for (int i = 0; i < 4; i++) mv += analogReadMilliVolts(PIN_BOOST_SENSE);
@@ -82,6 +102,7 @@ bool wakeBoost() {
   for (int i = 0; i < 20; i++) { delay(25); if (boostOn()) return true; }
   return false;
 }
+#endif
 
 void servoPower(bool on) {
   if (on && !wakeBoost()) Serial.println("5 V boost did not start (IP5306): servos stay off.");
@@ -238,14 +259,17 @@ void loop() {
     vbat = 0.8f * vbat + 0.2f * readBattery();
     if (vbat > 2.5f && vbat < VBAT_STOP && !lowBatt) {   // >2.5 V: ignore a missing cell
       lowBatt = true; walking = false; servoPower(false); lowSince = now;
-      Serial.println("Battery low: servos off. Plug in USB-C to charge.");
+      Serial.println(BOARD_2S ? "Battery low: servos off. Switch SW1 off and charge the cells."
+                              : "Battery low: servos off. Plug in USB-C to charge.");
     }
     // servos on but the IP5306 dropped its boost (light load while standing still): press KEY again
     if (powered && !lowBatt && !boostOn() && !wakeBoost()) Serial.println("5 V boost off, retrying");
     // Staying awake (~45 mA) would run the cell down to the DW01A's 2.5 V cutoff, which is hard on it. Deep sleep
     // instead; SERVO_EN's pull-down keeps the servo rail off. Charge over USB-C, then press RESET to wake.
     if (lowBatt && now - lowSince > LOW_SLEEP_MS) {
-      Serial.println("Battery low: sleeping. Charge over USB-C, then press RESET.");
+      // 2-cell board: the LM2596 stays on (no pulses, so the servos are limp) and still drains the cells: switch off
+      Serial.println(BOARD_2S ? "Battery low: sleeping. Switch SW1 off now and charge the cells."
+                              : "Battery low: sleeping. Charge over USB-C, then press RESET.");
       Serial.flush();
       WiFi.mode(WIFI_OFF);
       digitalWrite(PIN_LED, HIGH);                        // LED off

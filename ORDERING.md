@@ -54,6 +54,10 @@ The AO3401A and 2N7002 MOSFETs and the 2 Ω and 100 Ω resistors are basic parts
 
 [hexapod_plates_pcb/](hexapod_plates_pcb/README.md) replaces the two printed plates: one 164 × 194 mm board, 1.6 mm, no assembly. The minimum order is 5 boards; you need 1. The corner servos then need 8 × M2 × 8 bolts and nuts, and the middle brackets M3 × 5 screws instead of M3 × 6.
 
+### Alternative: the 2-cell hand-solder board
+
+[hexapod_controller_2s](hexapod_controller_2s/README.md) is a simpler version of the controller board for hand soldering: two 18650 cells in series, an LM2596 for the 5 V, no charger and no protection IC. Order only the bare PCB from its `fab/` folder; its README has the parts list. The rest of this page is for the 1-cell board.
+
 ## 2. Parts you solder yourself
 
 | Part | Qty | Source |
