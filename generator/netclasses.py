@@ -1,7 +1,7 @@
 import pcbnew
 mm = pcbnew.FromMM
 CLASSES = {  # name: (clearance, width, via_d, via_drill, nets)
-    'HighCurrent': (0.2, 0.7, 0.8, 0.4, ['VBAT', 'VBAT_IN', 'VSERVO_A', 'VSERVO_B', 'SW_A', 'SW_B', 'BAT_IN', 'VSERVO', 'SW_BST', '/VBAT_IN', '/VBAT_S', 'Net-(U1-SW)', 'Net-(U2-SW)', 'Net-(U3-SW)', 'BAT_N', 'VBOOST', 'VBUS', 'BAT_M', 'LM_SW', '/LM_SW']),
+    'HighCurrent': (0.2, 0.7, 0.8, 0.4, ['VBAT', 'VBAT_IN', 'VSERVO_A', 'VSERVO_B', 'SW_A', 'SW_B', 'BAT_IN', 'VSERVO', 'SW_BST', '/VBAT_IN', '/VBAT_S', 'Net-(U1-SW)', 'Net-(U2-SW)', 'Net-(U3-SW)', 'BAT_N', 'VBOOST', 'VBUS', 'BAT_M', 'LM_SW', '/LM_SW', '/TPS_SW', 'Net-(BT1--)', '/BAT_IN']),
     'Power': (0.2, 0.5, 0.6, 0.3, ['GND', '+3V3', 'VSYS', '/VSYS', 'SW_3V3', 'SYS']),
 }
 def apply(b):
