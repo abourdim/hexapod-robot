@@ -65,4 +65,3 @@ for i, y in enumerate(SERVO_Y):
 BT1_Y, BT2_Y = FRONT + 10.8, FRONT + 32.3
 p('BT1', 4.05, BT1_Y, 0)
 p('BT2', 76.95, BT2_Y, 180)
-CUTOUTS = [(31.5, 36.8, 60.5, 46.6), (20.5, 52.6, 60.5, 67.6)]         # under the cells

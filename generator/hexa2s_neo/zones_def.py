@@ -76,7 +76,7 @@ for y in SERVO_Y[1:]:
     LOCKED_TRACKS += [('GND', HDR_X, y - 2.54, 3.2, y - 2.54, 0.4), ('GND', 3.2, y - 2.54, 4.5, y - 3.84, 0.4), ('GND', 4.5, y - 3.84, 5.18, y - 3.84, 0.4)]
     LOCKED_VIAS.append(('GND', 5.18, y - 3.84))
 # GND vias: at the TPS565208's GND pin, its input and output capacitors, on both sides of the battery + track (the top
-# layer carries the ground across it), and left of the cut-out for the battery return
+# layer carries the ground across it), and for the battery return
 GND_VIAS = [(11.45, 14.4), (11.45, 15.7), (16.8, 18.0), (16.8, 19.2), (18.5, 26.5),
             (25.2, 16.9), (26.3, 16.9), (25.2, 18.3), (26.3, 18.3), (25.2, 19.7), (26.3, 19.7),
             (63.0, 24.38),                                                           # at the AUX header
