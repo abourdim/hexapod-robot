@@ -6,7 +6,7 @@
 R0805 = 'Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'
 C0805 = 'Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder'
 CP63 = 'Capacitor_SMD:CP_Elec_6.3x7.7'
-HDR3 = 'Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical'
+HDR3 = 'RobotParts:ServoHeader_1x03'
 LED = 'LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder'
 
 # LCSC numbers: the parts already in the workshop stock where one fits, else an LCSC part to buy
@@ -20,9 +20,9 @@ def C(ref, val, a, b, pos=(0, 0)): P(ref, 'Device:C', val, C0805, pos, {'1': a, 
 G = 'GND'
 
 # ---------------- 2 x 18650 in series, on-board holders ----------------
-P('BT1', 'Device:Battery_Cell', '18650 top', 'BattParts:BatteryHolder_18650_Universal', (0, 0),
+P('BT1', 'Device:Battery_Cell', '18650 top', 'BattParts:BatteryHolder_18650_Universal_Tight', (0, 0),
   {'1': 'BAT_IN', '2': 'BAT_M'}, LCSC='C5290175 or C49215505 or C5339083')
-P('BT2', 'Device:Battery_Cell', '18650 bottom', 'BattParts:BatteryHolder_18650_Universal', (0, 0),
+P('BT2', 'Device:Battery_Cell', '18650 bottom', 'BattParts:BatteryHolder_18650_Universal_Tight', (0, 0),
   {'1': 'BAT_M', '2': G}, LCSC='C5290175 or C49215505 or C5339083')
 # battery sense: VBAT / 3 on IO4 (2.8 V at 8.4 V)
 R('R2', '200k', 'VBAT', 'VBAT_SENSE')
@@ -70,7 +70,7 @@ C('C5', '10uF', '+3V3', G)
 # ---------------- ESP32-C3 Super Mini (plug-in, on 2x 1x8 female headers) ----------------
 # Powered from the 3.3 V LDO into its 3V3 pin; its 5V pin stays open so a PC on its USB never back-feeds the board.
 # Strapping pins: IO2 and IO9 carry the AUX I2C bus, whose 4.7k pull-ups hold them high at reset.
-P('U4', 'RobotParts:ESP32-C3_SuperMini', 'ESP32-C3 Super Mini', 'RobotParts:ESP32-C3_SuperMini_Socket', (0, 0),
+P('U4', 'RobotParts:ESP32-C3_SuperMini', 'ESP32-C3 Super Mini', 'RobotParts:ESP32-C3_SuperMini_Socket_Raised', (0, 0),
   {'1': None, '2': G, '3': '+3V3', '4': 'VBAT_SENSE', '5': None, '6': 'I2C_SDA', '7': 'SRV5_PWM',
    '8': 'SRV4_PWM', '9': 'SRV1_PWM', '10': 'SRV2_PWM', '11': 'SRV3_PWM', '12': None, '13': 'I2C_SCL',
    '14': None, '15': 'NEO_DATA', '16': 'SRV6_PWM'})
@@ -94,24 +94,25 @@ for i in range(6):
 # to front). LED1 runs from 5 V through D1 (about 4.3 V), so it reads the ESP32's 3.3 V data as high; it passes the
 # data on at 4.3 V, enough for the others at 5 V. One 100 nF per LED (C21-C34), on the back.
 N_LED = 14
+LED5050 = 'LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm'
 R('R20', '330', 'NEO_DATA', 'NEO_DIN')
 P('D1', 'Device:D', '1N4148W', 'Diode_SMD:D_SOD-123', (0, 0), {'1': 'NEO_V1', '2': 'VSERVO'}, LCSC='C115103')
 C('C15', '10uF 25V', 'VSERVO', G)
 for n in range(1, N_LED + 1):
     v = 'NEO_V1' if n == 1 else 'VSERVO'
-    P(f'LED{n}', 'LED:WS2812B', 'XL-5050RGBC-2812B', 'LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm', (0, 0),
+    P(f'LED{n}', 'LED:WS2812B', 'XL-5050RGBC-2812B', LED5050 if n < 9 else 'RobotParts:LED_WS2812B_5050_Tight', (0, 0),
       {'1': v, '2': f'NEO_{n}' if n < N_LED else None, '3': G, '4': f'NEO_{n - 1}' if n > 1 else 'NEO_DIN'},
       LCSC='C2843785')
     C(f'C{20 + n}', '100nF', v, G)
 
-for i in range(4):
-    P(f'H{i + 1}', 'Mechanical:MountingHole', 'M3', 'MountingHole:MountingHole_3.2mm_M3', (0, 0), {})
+# one M2.5 hole at the front; the holders' own screw holes are the other four mounting points
+P('H1', 'Mechanical:MountingHole', 'M2.5', 'RobotParts:MountingHole_M2.5_Tight', (0, 0), {})
 
 PWR_FLAGS = ['VBAT', 'GND', 'VSERVO']
 PROJ = 'hexapod_controller_2s_neo'
 TITLE = 'Hexapod 6-Servo Controller, 2 cells, NeoPixels'
 SUBTITLE = 'Hand-solder: 2 x 18650, TPS565208 5 V, ESP32-C3, 6x servo, 14 NeoPixels'
-REV = 'A'
+REV = 'B'
 DATE = '2026-12-20'
 NOTES = [
     'Hexapod 6-servo controller, 2-cell NeoPixel version - ESP32-C3, two 18650 in series (6.0-8.4 V).',

@@ -1,56 +1,66 @@
-# Hexapod controller, 2-cell NeoPixel version. Same outline, mounting holes and holders as hexapod_controller_2s.
-# Row A (top edge): switch, battery connectors, Super Mini, 3.3 V LDO, aux header. Row B: TPS565208 buck, its 5 V bar
-# running to both servo columns. Row C: NeoPixel ring, centred. A servo header and its LED every 8 mm down each side.
+# Hexapod controller, 2-cell NeoPixel version, rev B: the smallest and lightest layout that keeps both holders on board.
+# The two holders set the width and 43 mm of the length. In front of them: the NeoPixel ring centred, the Super Mini to
+# its right with the 3.3 V supply and the logic parts underneath it, the 5 V supply to its left, and a servo column along
+# each side edge. Parts that do not fit on the front (and the reverse-protection FET) are on the back.
 import neo_ring
-W, H = 84.0, 122.5
+W, H = 80.0, 71.1
 OX, OY = 100.0, 100.0
+CORNER_R = 1.5
+THICKNESS = 1.0
+EDGE_EXTRA = 0.12
+FRONT = 28.0                         # the holders start here
 PLACE = {}
 def p(ref, x, y, rot=0, side='F'): PLACE[ref] = (x, y, rot, side)
 
-# ---------------- row A ----------------
-# on/off switch (actuator over the edge), screw terminal and JST PH (openings out, pin 1 = + on the right), and the
-# reverse-protection FET under the JST: drain up to the battery input, source down to VBAT
-p('SW1', 8.5, 2.25, 180)
-p('J11', 17.8, 3.65, 180)
-p('J10', 24.6, 6.8, 180)
-p('Q1', 24.6, 12.5, 90); p('R17', 20.8, 14.0, 180)
-# ESP32-C3 Super Mini on female headers: USB-C at the top edge (0.5 mm overhang), antenna inward
-p('U4', 42, 10.76, 0)
-p('R20', 30.6, 18.4, 270)                                      # NeoPixel data series resistor
-p('C7', 53.5, 6.95, 90); p('C8', 55.7, 6.95, 90)
-p('R2', 54.0, 16.5, 90); p('R3', 56.2, 16.5, 90); p('C6', 58.4, 16.5, 90)       # VBAT / 3 next to IO4
-p('U2', 59.5, 22.5, 180); p('C4', 63.2, 22.5, 270); p('C5', 55.6, 22.5, 90)     # 3.3 V LDO from the 5 V rail
-p('D2', 74.5, 3.5, 0); p('R16', 74.5, 6.2, 0)                  # power LED
-p('J1', 81.3, 13.0, 0); p('R5', 74.8, 18.5, 90); p('R6', 77.2, 18.5, 90)
+# ---------------- top edge ----------------
+# screw terminal and JST PH (openings out, pin 1 = + on the right), switch, front mounting hole
+p('J11', 13.7, 3.65, 180)
+p('J10', 20.3, 6.8, 180)
+p('SW1', 27.7, 2.25, 180)
+p('H1', 50.3, 3.0)
+# reverse-protection FET, back: drain towards the battery + track, source towards C1
+p('Q1', 24.2, 10.5, 180, 'B'); p('R17', 25.0, 7.0, 0, 'B'); p('R1', 29.5, 9.8, 90, 'B')
 
-# ---------------- row B: the quadruped's TPS565208 block, moved by BUCK ----------------
-BUCK = (-34.5, 21.8)
-for ref, x, y, rot in (('U1', 65.5, 5.0, 90), ('C2', 69.1, 7.2, 270), ('C13', 71.2, 7.2, 270), ('C1', 76.0, 5.9, 270),
-                       ('L1', 65.5, 13.65, 270), ('C14', 62.0, 5.0, 90), ('C11', 70.2, 12.6, 90), ('C12', 72.3, 12.6, 90),
-                       ('R19', 69.25, 1.5, 0), ('R18', 69.25, 3.6, 180), ('R1', 59.6, 5.0, 90)):
-    p(ref, round(x + BUCK[0], 3), round(y + BUCK[1], 3), rot)
+# ---------------- left: TPS565208 ----------------
+# GND / SW / VIN face down. Input caps right of VIN, L1 below, output caps right of L1
+p('U1', 13.1, 13.6, 90); p('C14', 11.1, 9.9, 0)
+p('C2', 16.6, 15.8, 270); p('C13', 18.62, 15.8, 270); p('C1', 23.23, 13.55, 270)
+p('L1', 13.1, 22.25, 270)
+p('C11', 18.15, 19.8, 90); p('C12', 18.15, 23.8, 270); p('C3', 23.2, 23.1, 90)
+p('R19', 16.85, 10.1, 0); p('R18', 16.85, 12.2, 180)
 
-# servo headers 1-3 left, 4-6 right (pin 1 = GND outer, pin 2 = V+, pin 3 = signal inner), each with its LED beside it,
-# the LED's capacitor on the back, and the 1k signal resistor further in
-SERVO_Y = (33.5, 41.5, 49.5)
-LED_X, CAP_X, RES_X = 13.1, 14.25, 18.7
-for i, y in enumerate(SERVO_Y):
-    p(f'J{2 + i}', 2.7, y, 90);               p(f'R{8 + i}', RES_X, y, 180)
-    p(f'J{5 + i}', W - 2.7, y, 270);          p(f'R{11 + i}', W - RES_X, y, 0)
-    p(f'LED{9 + i}', LED_X, y, 0);            p(f'C{29 + i}', CAP_X, y - 1.65, 0, 'B')
-    p(f'LED{14 - i}', W - LED_X, y, 180);     p(f'C{34 - i}', W - CAP_X, y + 1.65, 180, 'B')
-
-# ---------------- row C ----------------
-p('C3', 22.5, 54.1, 0)
-# the ring, with the gap between LED8 and LED2 at the top, where its 5 V comes in
-RING = (42.0, 53.0, -64.286)
+# ---------------- centre: NeoPixel ring, LED2 straight ahead ----------------
+RING = (40.0, 15.1, -90.0)
 neo_ring.place(p, *RING)
 p('D1', RING[0], RING[1] - 1.6, 0, 'B'); p('C21', RING[0], RING[1] + 1.4, 0, 'B')
-p('C15', 44.9, 38.2, 0, 'B')
+p('C15', 37.3, RING[1] + 12.8, 180, 'B')
+p('R20', 50.8, 9.5, 90, 'B')                                   # NeoPixel data series resistor
 
-# mounting holes (as on the other hexapod boards)
-p('H1', 4.0, 72.0); p('H2', 80.0, 72.0); p('H3', 4.0, 22.0); p('H4', 80.0, 58.0)
-# two 18650 holders in series: BT1 (top cell, + left), BT2 (bottom cell) turned round so the link BAT_M is at the
-# right-hand end and both battery ends are at the left
-p('BT1', 5.55, 88.2, 0)
-p('BT2', 78.45, 110.6, 180)
+# ---------------- right: Super Mini on female headers, USB-C at the top edge, small parts under it ----------------
+MX = 62.1
+p('U4', MX, 10.76, 0)
+p('U2', 64.6, 8.2, 180); p('C4', 66.3, 11.2, 180); p('C5', 60.6, 10.2, 270)             # 3.3 V LDO
+p('C7', 65.9, 1.8, 180); p('C8', 65.9, 5.2, 180)
+p('R5', 61.8, 1.8, 0); p('R6', 61.8, 5.2, 0)                                            # I2C pull-ups
+p('R2', 28.8, 13.75, 90, 'B'); p('R3', 57.8, 5.2, 0); p('C6', 57.8, 1.8, 0)               # VBAT / 3: R2 at the battery line
+for i in range(3):                                             # servo signal resistors, back
+    p(f'R{8 + i}', MX - 4.0, 3.2 + i * 3.2, 0, 'B'); p(f'R{11 + i}', MX + 0.6, 3.2 + i * 3.2, 0, 'B')
+p('J1', 62.5, 25.9, 90)                                        # AUX I2C
+p('D2', 6.6, 26.2, 0); p('R16', 6.6, 26.2, 0, 'B')             # power LED
+
+# ---------------- servo columns: S1-S3 left legs, S4-S6 right legs, front to back ----------------
+# headers along the edge, each with its LED beside it and the LED's capacitor on the back
+SERVO_Y = (4.19, 12.19, 20.19)
+HDR_X, LED_X, BUS_X = 1.5, 6.2, 3.2
+for i, y in enumerate(SERVO_Y):
+    p(f'J{2 + i}', HDR_X, y - 2.54, 0);       p(f'J{5 + i}', W - HDR_X, y - 2.54, 0)
+    p(f'LED{9 + i}', LED_X, y, 90);           p(f'C{29 + i}', LED_X, y, 0, 'B')
+    p(f'LED{14 - i}', W - LED_X, y, 270);     p(f'C{34 - i}', W - LED_X, y, 180, 'B')
+
+# ---------------- two 18650 holders in series ----------------
+# BT1 (top cell, + left), BT2 (bottom cell) turned round so the link BAT_M is at the right-hand end and both battery
+# ends are at the left. The holders' four screw holes are the main mounting points.
+BT1_Y, BT2_Y = FRONT + 10.8, FRONT + 32.3
+p('BT1', 3.55, BT1_Y, 0)
+p('BT2', 76.45, BT2_Y, 180)
+CUTOUTS = [(31.0, 36.8, 60.0, 46.6), (20.0, 52.6, 60.0, 67.6)]         # under the cells

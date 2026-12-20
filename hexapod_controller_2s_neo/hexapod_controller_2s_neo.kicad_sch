@@ -7,7 +7,7 @@
 	(title_block
 		(title "Hexapod 6-Servo Controller, 2 cells, NeoPixels")
 		(date "2026-12-20")
-		(rev "A")
+		(rev "B")
 		(comment 1 "Hand-solder: 2 x 18650, TPS565208 5 V, ESP32-C3, 6x servo, 14 NeoPixels")
 	)
 	(lib_symbols
@@ -2699,7 +2699,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "BattParts:BatteryHolder_18650_Universal"
+		(property "Footprint" "BattParts:BatteryHolder_18650_Universal_Tight"
 			(at 50.8 49.276 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -2761,7 +2761,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "BattParts:BatteryHolder_18650_Universal"
+		(property "Footprint" "BattParts:BatteryHolder_18650_Universal_Tight"
 			(at 50.8 77.216 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -4255,7 +4255,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "RobotParts:ESP32-C3_SuperMini_Socket"
+		(property "Footprint" "RobotParts:ESP32-C3_SuperMini_Socket_Raised"
 			(at 160.02 203.2 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -4809,7 +4809,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+		(property "Footprint" "RobotParts:ServoHeader_1x03"
 			(at 375.92 129.54 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -4923,7 +4923,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+		(property "Footprint" "RobotParts:ServoHeader_1x03"
 			(at 375.92 144.78 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5037,7 +5037,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+		(property "Footprint" "RobotParts:ServoHeader_1x03"
 			(at 375.92 160.02 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5151,7 +5151,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+		(property "Footprint" "RobotParts:ServoHeader_1x03"
 			(at 375.92 175.26 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5265,7 +5265,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+		(property "Footprint" "RobotParts:ServoHeader_1x03"
 			(at 375.92 190.5 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5379,7 +5379,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+		(property "Footprint" "RobotParts:ServoHeader_1x03"
 			(at 375.92 205.74 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -6641,7 +6641,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
+		(property "Footprint" "RobotParts:LED_WS2812B_5050_Tight"
 			(at 341.63 289.56 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -6769,7 +6769,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
+		(property "Footprint" "RobotParts:LED_WS2812B_5050_Tight"
 			(at 372.11 289.56 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -6897,7 +6897,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
+		(property "Footprint" "RobotParts:LED_WS2812B_5050_Tight"
 			(at 402.59 289.56 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -7025,7 +7025,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
+		(property "Footprint" "RobotParts:LED_WS2812B_5050_Tight"
 			(at 433.07 289.56 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -7153,7 +7153,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
+		(property "Footprint" "RobotParts:LED_WS2812B_5050_Tight"
 			(at 463.55 289.56 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -7281,7 +7281,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
+		(property "Footprint" "RobotParts:LED_WS2812B_5050_Tight"
 			(at 494.03 289.56 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -7402,13 +7402,13 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Value" "M3"
+		(property "Value" "M2.5"
 			(at 27.94 225.425 0)
 			(effects
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "RobotParts:MountingHole_M2.5_Tight"
 			(at 27.94 228.6 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -7433,159 +7433,6 @@
 			(project "hexapod_controller_2s_neo"
 				(path "/07585239-9f17-5155-a20c-f488281ab2f8"
 					(reference "H1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 40.64 228.6 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "f8be9023-472f-5c46-b192-9c11344a9207")
-		(property "Reference" "H2"
-			(at 40.64 223.52 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "M3"
-			(at 40.64 225.425 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 40.64 228.6 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 40.64 228.6 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting Hole without connection"
-			(at 40.64 228.6 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
-		(instances
-			(project "hexapod_controller_2s_neo"
-				(path "/07585239-9f17-5155-a20c-f488281ab2f8"
-					(reference "H2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 53.34 228.6 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "b0550fbc-4db4-5c7a-8149-f235cddc83a2")
-		(property "Reference" "H3"
-			(at 53.34 223.52 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "M3"
-			(at 53.34 225.425 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 53.34 228.6 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 53.34 228.6 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting Hole without connection"
-			(at 53.34 228.6 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
-		(instances
-			(project "hexapod_controller_2s_neo"
-				(path "/07585239-9f17-5155-a20c-f488281ab2f8"
-					(reference "H3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 66.04 228.6 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "588ef7e9-c6ff-501a-8287-3bebfddb05be")
-		(property "Reference" "H4"
-			(at 66.04 223.52 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "M3"
-			(at 66.04 225.425 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 66.04 228.6 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 66.04 228.6 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting Hole without connection"
-			(at 66.04 228.6 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
-		(instances
-			(project "hexapod_controller_2s_neo"
-				(path "/07585239-9f17-5155-a20c-f488281ab2f8"
-					(reference "H4")
 					(unit 1)
 				)
 			)
@@ -14583,7 +14430,7 @@
 		(fill (type none))
 		(uuid "4660df5f-bd25-55bf-adc9-26f084c7f698")
 	)
-	(text "Mounting holes"
+	(text "Mounting hole"
 		(exclude_from_sim no)
 		(at 16.51 219.2 0)
 		(effects
