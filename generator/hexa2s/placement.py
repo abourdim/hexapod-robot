@@ -37,6 +37,7 @@ p('C11', 66.0, 66.6, 0)
 # mounting holes (as on the 1-cell board)
 p('H1', 4.0, 72.0); p('H2', 80.0, 72.0); p('H3', 4.0, 22.0); p('H4', 80.0, 58.0)
 # two 18650 holders in series: BT1 (top cell, + left), BT2 (bottom cell) turned round so the link BAT_M is at the
-# right-hand end and both battery ends are at the left. BT1's centre hole is the fifth board mount.
+# right-hand end and both battery ends are at the left. BT1's centre hole lines up with the
+# frame's fifth standoff, but no supported holder has a hole there, so only H1-H4 hold the board.
 p('BT1', 5.55, 88.2, 0)
 p('BT2', 78.45, 110.6, 180)
