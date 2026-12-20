@@ -17,7 +17,7 @@ Running a one-day build workshop (ages 12 and up)? The workshop kit has teasers,
 |---|---|
 | [hexapod_controller/](hexapod_controller/) | KiCad 9 controller board: ESP32-C3 Super Mini socket, IP5306 charger and 5 V boost, 6 servo outputs. Order files in `fab/`. |
 | [hexapod_controller_2s/](hexapod_controller_2s/README.md) | Simpler hand-soldered version: two 18650 cells in series, LM2596 5 V, no charger. |
-| [hexapod_controller_2s_neo/](hexapod_controller_2s_neo/README.md) | The smallest 2-cell version (80 × 71.1 mm), with 14 NeoPixels (centred ring + one per servo), TPS565208 5 V, JST and screw-terminal battery inputs. Needs its own mounting holes in the frame. |
+| [hexapod_controller_2s_neo/](hexapod_controller_2s_neo/README.md) | The smallest 2-cell version (81 × 71.1 mm), all parts on the top side, with 14 NeoPixels (centred ring + one per servo), TPS565208 5 V, JST and screw-terminal battery inputs. Needs its own mounting holes in the frame. |
 | [hexapod_legs_pcb/](hexapod_legs_pcb/README.md) | Optional: the six legs as FR4 parts instead of printed. |
 | [hexapod_plates_pcb/](hexapod_plates_pcb/README.md) | Optional: the two frame plates as one FR4 board instead of printed. |
 | [mechanical/](mechanical/BUILD.md) | Frame: STL, STEP and DXF files, the assembly STEP, Tinkercad files, and the FreeCAD scripts that make them. |
